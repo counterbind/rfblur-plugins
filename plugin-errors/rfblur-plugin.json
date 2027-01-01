@@ -1,0 +1,25 @@
+{
+  "manifest": 2,
+  "id": "plugin-errors",
+  "name": "Plugin errors",
+  "version": "1.0.0",
+  "api": 2,
+  "interface": 3,
+  "rfblur": ">=0.99.3.7",
+  "machine": "any",
+  "author": "The rfblur project",
+  "license": "GPL-3.0-only",
+  "project": "https://github.com/counterbind/rfblur-plugins/tree/main/plugin-errors",
+  "about": "Shows errors from plugins as they happen, for testing a plugin. Export as text, CSV or JSON.",
+  "icon": "🐞",
+  "kind": ["server", "page"],
+  "routes": ["/api/plugin-errors"],
+  "requires": ["logs:read"],
+  "optional": [
+    {"scope": "logs:detail", "why": "show what each error says and its trace, not only where it happened"},
+    {"scope": "logs:clear", "why": "clear the errors kept on the server from this page"}
+  ],
+  "depends": [],
+  "on": false,
+  "lite": false
+}

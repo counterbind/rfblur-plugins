@@ -1,0 +1,130 @@
+{
+  "manifest": 2,
+  "id": "translate",
+  "name": "Translation",
+  "version": "1.1.4",
+  "api": 2,
+  "rfblur": ">=0.99",
+  "machine": "any",
+  "data": {
+    "exclude": [
+      "downloads/"
+    ]
+  },
+  "author": "The rfblur project",
+  "license": "GPL-3.0-only",
+  "project": "https://github.com/counterbind/rfblur-plugins/tree/main/translate",
+  "about": "Detect the language of chat messages and translate them into your language, on this server with no internet. You can also translate what you write before sending",
+  "icon": "🌐",
+  "kind": [
+    "server",
+    "page"
+  ],
+  "routes": [
+    "/api/translate"
+  ],
+  "requires": [
+    "messages:read"
+  ],
+  "optional": [
+    {
+      "scope": "internet:fetch@raw.githubusercontent.com,argos-net.com",
+      "why": "fetch language models from the Argos Translate project, from this page"
+    }
+  ],
+  "options": [
+    {
+      "key": "engine",
+      "label": "Engine",
+      "type": "select",
+      "default": "local",
+      "choices": [
+        [
+          "local",
+          "On this server (offline)"
+        ]
+      ]
+    },
+    {
+      "key": "auto",
+      "label": "Translate incoming messages automatically",
+      "type": "bool",
+      "default": true,
+      "quick": true
+    },
+    {
+      "key": "to",
+      "label": "Translate into",
+      "type": "select",
+      "default": "page",
+      "quick": true,
+      "choices": [
+        [
+          "page",
+          "The language of the page"
+        ],
+        [
+          "en",
+          "English"
+        ],
+        [
+          "es",
+          "Spanish"
+        ],
+        [
+          "fr",
+          "French"
+        ]
+      ]
+    }
+  ],
+  "depends": [],
+  "adopts": [
+    "dir:translate"
+  ],
+  "on": true,
+  "lite": false,
+  "interface": 3,
+  "needs": ["direct-connections"],
+  "offers": [
+    {
+      "name": "add_model",
+      "does": "Adds one translation language model from a file of a translation data pack to the models kept here, and returns the two languages it translates between. The caller must itself hold files:read, because it names a path on this server.",
+      "params": [
+        {
+          "key": "path",
+          "label": "File path",
+          "kind": "text",
+          "required": true,
+          "does": "The path of the model file inside the data pack on this server.",
+          "max": 4096
+        }
+      ],
+      "returns": "An object with the languages the model translates from and to.",
+      "effects": [
+        "changes_data"
+      ],
+      "needs": [
+        "files:read"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "name": "Argos Translate models",
+      "what": "Translation models, fetched on request with \"rfblur translate fetch\".",
+      "terms": "Each model's own terms (most are MIT or CC0)",
+      "credit": "",
+      "home": "https://www.argosopentech.com/argospm/index/"
+    }
+  ],
+  "direct_connections": [
+    {
+      "file": "server/translate.py",
+      "calls": 1,
+      "host": "the model download address from the plugin's own list",
+      "port": "443",
+      "purpose": "Downloads a translation model for the command-line fallback; the page part downloads through rfblur's own download and its dark gate."
+    }
+  ]
+}

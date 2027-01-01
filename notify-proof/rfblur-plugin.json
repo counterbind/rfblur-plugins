@@ -1,0 +1,24 @@
+{
+ "manifest": 2,
+ "id": "notify-proof",
+ "name": "Notification channel demo",
+ "version": "0.1.0",
+ "api": 2,
+ "interface": 3,
+ "rfblur": ">=0.99.3.8",
+ "machine": "any",
+ "author": "The rfblur project",
+ "license": "GPL-3.0-only",
+ "project": "https://github.com/counterbind/rfblur-plugins/tree/main/notify-proof",
+ "about": "Proves that a notification can reach a person by a way other than the phone. It adds two channels to the list people choose from: a siren stand-in that stays on this machine, and a relay stand-in that is treated as going out over the network. Both only write a line to a file in the plugin's own folder; nothing is sent anywhere",
+ "icon": "🔔",
+ "kind": ["server"],
+ "requires": ["extend:fill@core.notify_channel"],
+ "optional": [],
+ "fills": [
+  {"plugin": "core", "point": "notify_channel", "why": "adds the channels Siren (this machine) and Relay (network)", "claims": []}
+ ],
+ "depends": [],
+ "on": false,
+ "lite": false
+}

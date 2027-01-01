@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body { font: 15px/1.4 system-ui, sans-serif; margin: 0; padding: 1em; color: var(--text, #222); background: var(--bg, #fff); }
+  input { width: 100%; box-sizing: border-box; padding: .5em; font: inherit; }
+  button { padding: .6em 1em; font: inherit; margin-top: .6em; min-height: 44px; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; background: rgba(128,128,128,.12); padding: .6em; border-radius: 6px; }
+</style></head>
+<body>
+<h2>Signing demo</h2>
+<p>Type a note and press <b>Sign</b>. rfblur signs it with your own keys; this page never has them. A call this page makes with no click or key press behind it is signed for nobody.</p>
+<label for="t">Note</label>
+<input id="t" value="hello" autocomplete="off">
+<button id="sign">Sign</button>
+<pre id="out" aria-live="polite"></pre>
+<script>
+  // The page reaches its plugin only through rfblur's bridge: it posts {id, call: 'call', args: [route, {method, body}]} to the page around it and gets {re, ok, result} back.
+  let n = 0
+  const wait = {}
+  addEventListener('message', (e) => { const m = e.data || {}; if (m.re && wait[m.re]) { const w = wait[m.re]; delete wait[m.re]; m.ok ? w[0](m.result) : w[1](new Error(m.error)) } })
+  window.rfblurCall = (route, o) => new Promise((ok, no) => { const id = ++n; wait[id] = [ok, no]; parent.postMessage({ id, call: 'call', args: [route, o] }, '*') })
+  const out = document.getElementById('out')
+  const show = (r) => { out.textContent = JSON.stringify(r, null, 1) }
+  document.getElementById('sign').onclick = () =>
+    rfblurCall('/api/sign-demo/note', { method: 'POST', body: { text: document.getElementById('t').value } }).then(show, (e) => show({ ok: false, why: e.message }))
+</script>
+</body></html>

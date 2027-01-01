@@ -1,0 +1,172 @@
+{
+ "manifest": 2,
+ "id": "radio-analog",
+ "name": "Analog radio",
+ "version": "1.3.2",
+ "api": 2,
+ "interface": 3,
+ "rfblur": ">=0.99.1",
+ "machine": "any",
+ "author": "The rfblur project",
+ "license": "GPL-3.0-only",
+ "project": "https://github.com/counterbind/rfblur-plugins/tree/main/radio-analog",
+ "about": "An analog radio on the server's sound card, keyed by a radio interface: it speaks text messages and carries voice in voice bridges, under your license",
+ "icon": "📻",
+ "kind": [
+  "driver"
+ ],
+ "depends": [],
+ "requires": [],
+ "optional": [],
+ "on": false,
+ "lite": false,
+ "protocols": {
+  "analog": {
+   "name": "Analog radio (sound card)",
+   "prefix": "fm",
+   "module": "rfdrv_analog.analog",
+   "class": "AnalogDriver",
+   "settings": [
+    {
+     "key": "licensed",
+     "label": "I am licensed to transmit with this radio on its frequency",
+     "kind": "bool",
+     "section": "License",
+     "default": false,
+     "hint": "rfblur does not tune the radio and cannot check its frequency. rfblur transmits only when this is checked and station identification is enabled for the radio with your call sign."
+    },
+    {
+     "key": "frequency",
+     "label": "Frequency",
+     "kind": "text",
+     "section": "License",
+     "default": "",
+     "hint": "Such as 146.520 MHz: for the log and the radio's name. Set the radio to it yourself."
+    },
+    {
+     "key": "rx_frequency",
+     "label": "Listening frequency (if different)",
+     "kind": "text",
+     "section": "License",
+     "default": "",
+     "hint": "Such as 146.940 MHz: only when the radio listens on another frequency than it sends on (a repeater's output). Empty means the same as the frequency above."
+    },
+    {
+     "key": "ptt",
+     "label": "PTT method",
+     "kind": "choice",
+     "section": "Keying",
+     "default": "cm108",
+     "choices": [
+      [
+       "cm108",
+       "A USB radio interface (CM108 sound chip)"
+      ],
+      [
+       "rts",
+       "A serial port's RTS line"
+      ],
+      [
+       "dtr",
+       "A serial port's DTR line"
+      ],
+      [
+       "vox",
+       "The radio's own VOX"
+      ]
+     ],
+     "hint": "Not used with the stand-in sound card, which keys nothing."
+    },
+    {
+     "key": "ptt_port",
+     "label": "Keying device",
+     "kind": "text",
+     "section": "Keying",
+     "default": "",
+     "hint": "/dev/hidraw0 for a USB radio interface, /dev/ttyUSB0 for a serial port."
+    },
+    {
+     "key": "cm108_pin",
+     "label": "GPIO pin (USB radio interface)",
+     "kind": "number",
+     "section": "Keying",
+     "default": 3,
+     "min": 1,
+     "max": 8,
+     "hint": "Most interfaces key on pin 3."
+    },
+    {
+     "key": "invert",
+     "label": "Key with the line low",
+     "kind": "bool",
+     "section": "Keying",
+     "default": false,
+     "hint": "For interfaces that key when the line or pin is off."
+    },
+    {
+     "key": "input_device",
+     "label": "Sound device for listening",
+     "kind": "text",
+     "section": "Sound",
+     "default": "",
+     "hint": "Empty: the same as the radio's sound device."
+    },
+    {
+     "key": "squelch",
+     "label": "Squelch level (percent)",
+     "kind": "number",
+     "section": "Sound",
+     "default": 8,
+     "min": 1,
+     "max": 100,
+     "hint": "Audio from the radio above this level is treated as voice. Raise it if noise is taken for voice; with the radio's own squelch closed, a low value works."
+    },
+    {
+     "key": "tx_delay_ms",
+     "label": "Transmit delay (ms)",
+     "kind": "number",
+     "section": "Sound",
+     "default": 250,
+     "min": 0,
+     "max": 1000
+    },
+    {
+     "key": "tail_ms",
+     "label": "Transmit tail (ms)",
+     "kind": "number",
+     "section": "Sound",
+     "default": 150,
+     "min": 0,
+     "max": 1000
+    },
+    {
+     "key": "max_tx_s",
+     "label": "Longest transmission (seconds)",
+     "kind": "number",
+     "section": "Sound",
+     "default": 60,
+     "min": 5,
+     "max": 60,
+     "hint": "The transmitter is let go after this, whatever is still being sent."
+    },
+    {
+     "key": "voice",
+     "label": "Speaking voice",
+     "kind": "text",
+     "section": "Sound",
+     "default": "en-us",
+     "hint": "An espeak-ng voice, such as en-us, en-gb, fr or es."
+    }
+   ]
+  }
+ },
+ "streams": [
+  {
+   "kind": "analog",
+   "form": "analog:stream:",
+   "feeds": "radio",
+   "sends": true,
+   "realtime": true
+  }
+ ]
+}

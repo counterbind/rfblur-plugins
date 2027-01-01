@@ -1,0 +1,51 @@
+{
+ "manifest": 2,
+ "id": "audio-demo",
+ "name": "Given sound devices demo",
+ "version": "0.1.0",
+ "api": 2,
+ "interface": 3,
+ "rfblur": ">=0.99.3.8",
+ "machine": "any",
+ "author": "The rfblur project",
+ "license": "GPL-3.0-only",
+ "project": "https://github.com/counterbind/rfblur-plugins/tree/main/audio-demo",
+ "about": "Shows the level of the sound card an administrator gave this plugin for listening, and plays a short test tone on the card given for playing. The plugin cannot open any other sound card. Nothing is recorded or kept. It is a working example of given sound devices",
+ "icon": "🎚",
+ "kind": ["server"],
+ "requires": ["devices:given@mic", "devices:given@speaker"],
+ "optional": [],
+ "audio": [
+  {
+   "name": "mic",
+   "about": "A sound card to listen to. The plugin only measures how loud it is; nothing is recorded.",
+   "direction": "in",
+   "rate": 16000,
+   "channels": 1
+  },
+  {
+   "name": "speaker",
+   "about": "A sound card to play a short test tone on. It is not connected to a transmitter.",
+   "direction": "out",
+   "rate": 16000,
+   "channels": 1
+  }
+ ],
+ "sockets": [
+  {
+   "name": "live",
+   "about": "Carries this plugin's page the level of the sound card being listened to, and carries the page's request to play the test tone. Nothing is kept.",
+   "role": "operator",
+   "binary": false,
+   "dark": "keep",
+   "connections": 4,
+   "per_account": 2,
+   "max_message": 1024,
+   "rate": "16KB/s",
+   "msgs": 20
+  }
+ ],
+ "depends": [],
+ "on": false,
+ "lite": false
+}

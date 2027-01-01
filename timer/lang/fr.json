@@ -1,0 +1,15 @@
+{
+ "The timer runs while this plugin is open and plays a sound when it finishes.": "Le minuteur fonctionne tant que cette extension est ouverte et émet un son lorsqu'il se termine.",
+ "Timer finished": "Minuteur terminé",
+ "Start": "Démarrer",
+ "Stop": "Arrêter",
+ "Reset": "Réinitialiser",
+ "Resume": "Reprendre",
+ "Pause": "Pause",
+ "Stopwatch": "Chronomètre",
+ "Timer": "Minuteur",
+ "Minutes": "Minutes",
+ "Seconds": "Secondes",
+ "Stopwatch and timer": "Chronomètre et minuteur",
+ "A stopwatch with laps and a countdown timer with an alarm sound": "Un chronomètre avec tours et un minuteur avec alarme sonore"
+}

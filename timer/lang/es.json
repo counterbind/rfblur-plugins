@@ -1,0 +1,15 @@
+{
+ "The timer runs while this plugin is open and plays a sound when it finishes.": "El temporizador funciona mientras este complemento está abierto y reproduce un sonido al terminar.",
+ "Timer finished": "Temporizador terminado",
+ "Start": "Iniciar",
+ "Stop": "Detener",
+ "Reset": "Restablecer",
+ "Resume": "Reanudar",
+ "Pause": "Pausar",
+ "Stopwatch": "Cronómetro",
+ "Timer": "Temporizador",
+ "Minutes": "Minutos",
+ "Seconds": "Segundos",
+ "Stopwatch and timer": "Cronómetro y temporizador",
+ "A stopwatch with laps and a countdown timer with an alarm sound": "Un cronómetro con vueltas y un temporizador de cuenta regresiva con alarma sonora"
+}

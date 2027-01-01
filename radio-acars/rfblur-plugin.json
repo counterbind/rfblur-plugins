@@ -1,0 +1,50 @@
+{
+ "manifest": 2,
+ "id": "radio-acars",
+ "name": "Aircraft messages (ACARS)",
+ "version": "1.0.0",
+ "api": 2,
+ "interface": 3,
+ "rfblur": ">=0.99.1",
+ "machine": "any",
+ "author": "The rfblur project",
+ "license": "GPL-3.0-only",
+ "project": "https://github.com/counterbind/rfblur-plugins/tree/main/radio-acars",
+ "about": "The short messages aircraft send over ACARS and VDL Mode 2 (position reports, requests, acknowledgements), decoded by acarsdec or dumpvdl2 from an SDR receiver and read here as messages from the aircraft that sent them",
+ "icon": "✈️",
+ "kind": [
+  "driver"
+ ],
+ "protocols": {
+  "acars": {
+   "name": "Aircraft messages (ACARS)",
+   "prefix": "ar",
+   "module": "rfdrv_acars.acars",
+   "class": "AcarsDriver",
+   "settings": [
+    {
+     "key": "name",
+     "label": "Name",
+     "kind": "text",
+     "section": "Radio",
+     "default": "",
+     "hint": "What this radio is called here. Empty uses Aircraft messages (ACARS)."
+    }
+   ]
+  }
+ },
+ "streams": [
+  {
+   "kind": "acars",
+   "form": "acars:json:",
+   "feeds": "radio",
+   "sends": false,
+   "keep_in_dark": true
+  }
+ ],
+ "depends": [],
+ "requires": [],
+ "optional": [],
+ "on": false,
+ "lite": false
+}

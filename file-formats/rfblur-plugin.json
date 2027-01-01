@@ -1,0 +1,49 @@
+{
+  "manifest": 2,
+  "id": "file-formats",
+  "name": "More file formats",
+  "version": "1.0.1",
+  "api": 2,
+  "rfblur": ">=0.99",
+  "machine": "any",
+  "author": "The rfblur project",
+  "license": "GPL-3.0-only",
+  "project": "https://github.com/counterbind/rfblur-plugins/tree/main/file-formats",
+  "about": "Adds two file formats to Import and Export: contacts from a Google Contacts CSV file, and the transmission log as an ADIF file",
+  "icon": "📄",
+  "kind": [
+    "server"
+  ],
+  "routes": [],
+  "requires": [
+    "contacts:read",
+    "contacts:write",
+    "history:read"
+  ],
+  "optional": [],
+  "depends": [],
+  "on": false,
+  "lite": false,
+  "interface": 3,
+  "formats": [
+    {
+      "id": "google_contacts",
+      "direction": "import",
+      "name": "Google Contacts CSV",
+      "extensions": [".csv"],
+      "mime": ["text/csv"],
+      "kind": "contacts",
+      "max_bytes": 4194304,
+      "does": "Adds a contact for each person in a CSV file exported from Google Contacts, with the phone numbers and email addresses that look valid and the notes; a person whose name is already a contact is left alone."
+    },
+    {
+      "id": "adif",
+      "direction": "export",
+      "name": "ADIF transmission log",
+      "extensions": [".adi"],
+      "mime": ["text/plain"],
+      "kind": "log",
+      "does": "Writes the transmission log rfblur keeps for a radio, one ADIF record for each transmission with the station's call sign, the date and time in UTC and the words sent. It is a record of transmissions, not of contacts made."
+    }
+  ]
+}

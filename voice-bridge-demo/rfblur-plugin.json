@@ -1,0 +1,22 @@
+{
+ "manifest": 2,
+ "id": "voice-bridge-demo",
+ "name": "Voice bridge demo",
+ "version": "0.1.0",
+ "api": 2,
+ "interface": 3,
+ "rfblur": ">=0.99.3.8",
+ "machine": "any",
+ "author": "The rfblur project",
+ "license": "GPL-3.0-only",
+ "project": "https://github.com/counterbind/rfblur-plugins/tree/main/voice-bridge-demo",
+ "about": "Passes what one voice radio hears to another voice radio, as a working example of a plugin that transmits. It never reaches a sound card or a keying line: it hears and talks only through rfblur. Passing sound on by itself needs a standing rule an administrator sets for this plugin and that radio, after a warning (Radios, Standing rules to transmit). A person can also press Talk for one short transmission. Both go through the usual checks: not while dark, the license and the band warning, private channels only, one talker at a time",
+ "icon": "🎙️",
+ "kind": ["server"],
+ "requires": ["devices:audio", "devices:key", "radios:read"],
+ "optional": [],
+ "routes": ["/api/p/voice-bridge-demo"],
+ "depends": [],
+ "on": false,
+ "lite": false
+}

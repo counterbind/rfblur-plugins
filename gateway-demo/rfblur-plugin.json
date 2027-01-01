@@ -1,0 +1,47 @@
+{
+ "manifest": 2,
+ "id": "gateway-demo",
+ "name": "Mail and text gateway demo",
+ "version": "0.1.0",
+ "api": 2,
+ "interface": 3,
+ "rfblur": ">=0.99.3.8",
+ "machine": "any",
+ "author": "The rfblur project",
+ "license": "GPL-3.0-only",
+ "project": "https://github.com/counterbind/rfblur-plugins/tree/main/gateway-demo",
+ "about": "A working example of a gateway between rfblur and an outside mail or text service. It sends a message to an address and fetches what arrived, over one connection that an administrator gives it by name (Addresses); it opens no other. What arrives is untrusted: plain text only, cut to a small size, and the sender is matched to a contact by the address written on the contact. A message goes out in a person's name only when that person sent it on purpose; anything rfblur sends on its own goes out for nobody. People may give an address of their own (a relay of theirs) where an administrator allows it. While rfblur is dark nothing is fetched and nothing is sent",
+ "icon": "✉️",
+ "kind": [
+  "server"
+ ],
+ "requires": [
+  "links:provide",
+  "contacts:read",
+  "radios:read",
+  "network:given@outside",
+  "network:given@mine",
+  "personal:read"
+ ],
+ "optional": [],
+ "endpoints": [
+  {
+   "name": "outside",
+   "about": "The mail or text service this gateway sends to and fetches from (a plain TCP server)",
+   "secret": false
+  }
+ ],
+ "personal": [
+  {
+   "key": "mine",
+   "type": "address",
+   "label": "My own relay"
+  }
+ ],
+ "routes": [
+  "/api/p/gateway-demo"
+ ],
+ "depends": [],
+ "on": false,
+ "lite": false
+}

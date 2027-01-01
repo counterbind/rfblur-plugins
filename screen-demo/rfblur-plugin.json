@@ -1,0 +1,47 @@
+{
+ "manifest": 2,
+ "id": "screen-demo",
+ "name": "Program screen demo",
+ "version": "0.1.0",
+ "api": 2,
+ "interface": 3,
+ "rfblur": ">=0.99.3.8",
+ "machine": "any",
+ "author": "The rfblur project",
+ "license": "GPL-3.0-only",
+ "project": "https://github.com/counterbind/rfblur-plugins/tree/main/screen-demo",
+ "about": "Shows another program's own screen on a canvas in rfblur's page, and sends back the clicks made on it. The program is an address an administrator gives this plugin by name; the plugin cannot connect anywhere else, and the page itself can make no request and open no other page. It draws pixels it is sent, so the program has no access to the person's session. A working example of a hosted program screen for plugin authors",
+ "icon": "🖥️",
+ "kind": [
+  "server",
+  "frame"
+ ],
+ "requires": [
+  "network:given@program"
+ ],
+ "optional": [],
+ "sockets": [
+  {
+   "name": "screen",
+   "about": "Carries the screen of one program, at the address given as program, to this plugin's page, and the clicks made on it back. Nothing is kept.",
+   "role": "operator",
+   "binary": true,
+   "dark": "keep",
+   "connections": 2,
+   "per_account": 1,
+   "max_message": 1048576,
+   "rate": "2MB/s",
+   "msgs": 100
+  }
+ ],
+ "endpoints": [
+  {
+   "name": "program",
+   "about": "The program whose screen is shown on this plugin's page, and that receives the clicks made there",
+   "secret": false
+  }
+ ],
+ "depends": [],
+ "on": false,
+ "lite": false
+}

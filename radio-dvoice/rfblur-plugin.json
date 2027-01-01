@@ -1,0 +1,50 @@
+{
+ "manifest": 2,
+ "id": "radio-dvoice",
+ "name": "Digital voice presence",
+ "version": "1.0.0",
+ "api": 2,
+ "interface": 3,
+ "rfblur": ">=0.99.1",
+ "machine": "any",
+ "author": "The rfblur project",
+ "license": "GPL-3.0-only",
+ "project": "https://github.com/counterbind/rfblur-plugins/tree/main/radio-dvoice",
+ "about": "Who is heard talking on digital voice (DMR, P25, NXDN, dPMR, YSF, D-STAR, M17, EDACS) and where a radio is when it sends its GPS position, decoded by dsd-fme from an SDR receiver and read here as the calls each radio made and its last position. The audio is not carried; only presence and position",
+ "icon": "📻",
+ "kind": [
+  "driver"
+ ],
+ "protocols": {
+  "dvoice": {
+   "name": "Digital voice presence",
+   "prefix": "dv",
+   "module": "rfdrv_dvoice.dvoice",
+   "class": "DvoiceDriver",
+   "settings": [
+    {
+     "key": "name",
+     "label": "Name",
+     "kind": "text",
+     "section": "Radio",
+     "default": "",
+     "hint": "What this radio is called here. Empty uses Digital voice presence."
+    }
+   ]
+  }
+ },
+ "streams": [
+  {
+   "kind": "dvoice",
+   "form": "dvoice:json:",
+   "feeds": "radio",
+   "sends": false,
+   "keep_in_dark": true
+  }
+ ],
+ "depends": [],
+ "requires": [],
+ "optional": [],
+ "on": false,
+ "lite": false
+}

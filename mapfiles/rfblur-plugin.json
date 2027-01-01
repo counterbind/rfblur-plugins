@@ -1,0 +1,129 @@
+{
+  "manifest": 2,
+  "id": "mapfiles",
+  "name": "Map files",
+  "version": "1.0.2",
+  "api": 2,
+  "rfblur": ">=0.99",
+  "machine": "any",
+  "author": "The rfblur project",
+  "license": "GPL-3.0-only",
+  "project": "https://github.com/counterbind/rfblur-plugins/tree/main/mapfiles",
+  "about": "Reads GeoTIFF images, GeoPackages, shapefiles and other map files as map layers (uses GDAL)",
+  "icon": "🗂️",
+  "kind": [
+    "server"
+  ],
+  "routes": [],
+  "requires": [
+    "files:read@layers"
+  ],
+  "optional": [],
+  "depends": [],
+  "on": false,
+  "lite": false,
+  "interface": 3,
+  "needs": ["direct-connections"],
+  "offers": [
+    {
+      "name": "raster_about",
+      "does": "Reads a georeferenced picture file (GeoTIFF and the like) in the map layers folder and returns its zoom range, its bounds, how many bands it has and the stretch needed to show its values; it refuses a file outside that folder or a picture with no place on the earth. The caller must itself hold files:read for the layers folder.",
+      "params": [
+        {
+          "key": "path",
+          "label": "File path",
+          "kind": "text",
+          "required": true,
+          "does": "The path of the picture file, which must be inside the map layers folder.",
+          "max": 4096
+        }
+      ],
+      "returns": "An object describing the picture.",
+      "effects": [],
+      "needs": [
+        "files:read@layers"
+      ]
+    },
+    {
+      "name": "raster_tile",
+      "does": "Cuts one 256-pixel PNG map tile from a georeferenced picture file in the map layers folder and returns it as base64, or nothing when the tile lies outside the picture. The caller must itself hold files:read for the layers folder.",
+      "params": [
+        {
+          "key": "path",
+          "label": "File path",
+          "kind": "text",
+          "required": true,
+          "does": "The path of the picture file, which must be inside the map layers folder.",
+          "max": 4096
+        },
+        {
+          "key": "z",
+          "label": "Zoom",
+          "kind": "number",
+          "required": true,
+          "does": "The zoom level of the tile.",
+          "min": 0,
+          "max": 24
+        },
+        {
+          "key": "x",
+          "label": "Tile x",
+          "kind": "number",
+          "required": true,
+          "does": "The tile column.",
+          "min": 0,
+          "max": 16777215
+        },
+        {
+          "key": "y",
+          "label": "Tile y",
+          "kind": "number",
+          "required": true,
+          "does": "The tile row.",
+          "min": 0,
+          "max": 16777215
+        },
+        {
+          "key": "about",
+          "label": "Picture details",
+          "kind": "data",
+          "required": true,
+          "does": "What raster_about returned for this picture, which says how many bands it has and how to stretch its values."
+        }
+      ],
+      "returns": "Base64 text of a PNG, or null.",
+      "effects": [],
+      "needs": [
+        "files:read@layers"
+      ]
+    },
+    {
+      "name": "shapes_from",
+      "does": "Reads every layer of a vector map file (GeoPackage, zipped shapefile, FlatGeobuf, GML and the like) in the map layers folder and returns all of it as one GeoJSON collection in latitude and longitude; it refuses a file outside that folder. The caller must itself hold files:read for the layers folder.",
+      "params": [
+        {
+          "key": "path",
+          "label": "File path",
+          "kind": "text",
+          "required": true,
+          "does": "The path of the vector file, or zip:// and a zipped shapefile, which must be inside the map layers folder.",
+          "max": 4096
+        }
+      ],
+      "returns": "A GeoJSON feature collection.",
+      "effects": [],
+      "needs": [
+        "files:read@layers"
+      ]
+    }
+  ],
+  "direct_connections": [
+    {
+      "file": "server/__init__.py",
+      "calls": 1,
+      "host": "none",
+      "port": "none",
+      "purpose": "Loads the optional map-file readers that came with this plugin by name; it makes no connection."
+    }
+  ]
+}

@@ -1,0 +1,191 @@
+{
+  "manifest": 2,
+  "id": "teams",
+  "name": "Teams and incidents",
+  "version": "1.1.2",
+  "api": 2,
+  "rfblur": ">=0.99.3.8",
+  "machine": "any",
+  "author": "The rfblur project",
+  "license": "GPL-3.0-only",
+  "project": "https://github.com/counterbind/rfblur-plugins/tree/main/teams",
+  "about": "A status board for people, vehicles and teams; the ICS-205 radio plan, ICS-213 messages and ICS-214 activity log of an incident, sent over the mesh and printed; and START triage tags; an after-action review of each incident from rfblur's incident record",
+  "icon": "🦺",
+  "kind": [
+    "server",
+    "page"
+  ],
+  "routes": [
+    "/api/teams"
+  ],
+  "requires": [
+    "radios:read",
+    "nodes:read",
+    "map:draw"
+  ],
+  "optional": [
+    {
+      "scope": "positions:read",
+      "why": "show where each member of the board is, from the node that is theirs"
+    },
+    {
+      "scope": "messages:read",
+      "why": "read status, check-ins, ICS-213 messages and triage tags sent over the mesh, on the radios and channels you choose"
+    },
+    {
+      "scope": "messages:send?rate=lora:20/h,hf:6/h,ip:120/h,other:20/h",
+      "why": "send ICS-213 messages and triage tags, and answer status messages"
+    },
+    {
+      "scope": "contacts:read",
+      "why": "link members of the board to your contacts and their nodes"
+    },
+    {
+      "scope": "incidents:read",
+      "why": "start from an emergency report, log the reports heard during an incident, and read the incident record for the after-action review"
+    },
+    {
+      "scope": "incidents:write",
+      "why": "open each incident in rfblur's incident record, with its own times, and add its status changes, check-ins and log lines to the incident's timeline"
+    }
+  ],
+  "uses": [
+    "handhelds"
+  ],
+  "depends": [],
+  "on": false,
+  "lite": false,
+  "interface": 3,
+  "offers": [
+    {
+      "name": "patients",
+      "does": "Returns the patient list of the open incident with each patient's tag, color, place, destination, note, time and who or what added it; it returns an empty list when no incident is open.",
+      "params": [],
+      "returns": "An object with the open incident and its patients.",
+      "needs": [
+        "patients:read"
+      ],
+      "effects": []
+    },
+    {
+      "name": "patient_add",
+      "does": "Adds one new patient with a triage tag and color, and optionally a place, destination and note, to the open incident's patient list; a tag already on the list is refused so nothing a person entered is changed. rfblur itself fills in which plugin added it from the plugin that calls, and the name given for who is kept with that plugin's id.",
+      "params": [
+        {
+          "key": "tag",
+          "label": "Tag",
+          "kind": "text",
+          "required": true,
+          "does": "The triage tag as printed: up to 16 letters, digits and dashes.",
+          "max": 16
+        },
+        {
+          "key": "color",
+          "label": "Color",
+          "kind": "text",
+          "required": true,
+          "does": "The triage color: red, yellow, green or black.",
+          "max": 10
+        },
+        {
+          "key": "lat",
+          "label": "Latitude",
+          "kind": "number",
+          "required": false,
+          "does": "Latitude of the patient in degrees.",
+          "min": -90,
+          "max": 90
+        },
+        {
+          "key": "lon",
+          "label": "Longitude",
+          "kind": "number",
+          "required": false,
+          "does": "Longitude of the patient in degrees.",
+          "min": -180,
+          "max": 180
+        },
+        {
+          "key": "where",
+          "label": "Place",
+          "kind": "text",
+          "required": false,
+          "does": "A few words about where the patient is.",
+          "max": 200
+        },
+        {
+          "key": "dest",
+          "label": "Destination",
+          "kind": "text",
+          "required": false,
+          "does": "Where the patient is to be taken.",
+          "max": 200
+        },
+        {
+          "key": "note",
+          "label": "Note",
+          "kind": "text",
+          "required": false,
+          "does": "A short note about the patient.",
+          "max": 500
+        },
+        {
+          "key": "by",
+          "label": "Added by",
+          "kind": "text",
+          "required": false,
+          "does": "Who reported the patient, shown on the list.",
+          "max": 80
+        }
+      ],
+      "returns": "An object with ok and the new patient, or ok false and the reason.",
+      "needs": [
+        "patients:write"
+      ],
+      "effects": [
+        "changes_data"
+      ],
+      "sets": {
+        "via": "plugin"
+      }
+    },
+    {
+      "name": "forms",
+      "does": "Returns the forms of the open incident (of the newest one when none is open): the ICS 205 radio plan, the ICS 214 activity log and each ICS 213 message, with their ids, titles, times and states.",
+      "params": [],
+      "returns": "An object with the incident and its forms.",
+      "needs": [
+        "patients:read"
+      ],
+      "effects": []
+    },
+    {
+      "name": "form",
+      "does": "Returns one of the incident's forms as a sheet of plain values (the boxes and tables of the form), for a plugin that makes a file of it, or nothing when there is no such form.",
+      "params": [
+        {
+          "key": "id",
+          "label": "Form id",
+          "kind": "text",
+          "required": true,
+          "does": "The id from the forms service: 205, 214 or 213- and a number.",
+          "max": 20
+        },
+        {
+          "key": "tz",
+          "label": "Time zone",
+          "kind": "number",
+          "required": false,
+          "does": "Minutes east of UTC for the times written on the sheet.",
+          "min": -840,
+          "max": 840
+        }
+      ],
+      "returns": "A sheet object, or null.",
+      "needs": [
+        "patients:read"
+      ],
+      "effects": []
+    }
+  ]
+}

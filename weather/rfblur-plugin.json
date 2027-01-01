@@ -1,0 +1,176 @@
+{
+  "manifest": 2,
+  "id": "weather",
+  "name": "Weather",
+  "version": "1.4.0",
+  "api": 2,
+  "rfblur": ">=0.99",
+  "machine": "any",
+  "data": {
+    "exclude": [
+      "tiles/",
+      "sources/"
+    ]
+  },
+  "author": "The rfblur project",
+  "license": "GPL-3.0-only",
+  "project": "https://github.com/counterbind/rfblur-plugins/tree/main/weather",
+  "about": "Rain radar, precipitation, temperature, clouds, fronts, wildfires and wind on the map; weather maps an administrator adds, with a loop of the past hours; the forecast anywhere you point; the warnings in force. Fetched from public services through this server",
+  "icon": "🌦️",
+  "kind": [
+    "server",
+    "page"
+  ],
+  "routes": [
+    "/api/weather"
+  ],
+  "requires": [
+    "map:draw",
+    "internet:fetch@mesonet.agron.iastate.edu,api.rainviewer.com,tilecache.rainviewer.com,api.open-meteo.com,api.weather.gov,services3.arcgis.com,mapservices.weather.noaa.gov,nowcoast.noaa.gov"
+  ],
+  "optional": [
+    {
+      "scope": "internet:fetch@geo.weather.gc.ca,tile.openweathermap.org",
+      "why": "the ready-made weather maps from Environment Canada and OpenWeatherMap"
+    },
+    {
+      "scope": "internet:fetch",
+      "why": "the weather maps an administrator adds from other addresses"
+    },
+    {
+      "scope": "extend:fill@automation.trigger",
+      "why": "let an Automation rule start when a new weather warning is issued"
+    },
+    {
+      "scope": "alerts:raise@warning",
+      "why": "put the warnings in force on the alerts page, for everyone, with their area and when they end, and cancel them when they are lifted"
+    },
+    {
+      "scope": "notify:send@warning",
+      "why": "send those warnings to people's phones, as each person chooses"
+    }
+  ],
+  "adopts": [
+    "pref:weather"
+  ],
+  "depends": [],
+  "on": false,
+  "lite": false,
+  "instance": [
+    "kv"
+  ],
+  "interface": 3,
+  "needs": ["direct-connections"],
+  "offers": [
+    {
+      "name": "solar",
+      "does": "Returns the sunshine reaching the ground each day (shortwave radiation in megajoules per square metre) for the last three days and the next two at a place, with sunrise and sunset, fetched over the internet from Open-Meteo, rounded to 0.1 degree and kept an hour; it fails while rfblur is dark. The caller must itself hold internet:fetch for api.open-meteo.com.",
+      "params": [
+        {
+          "key": "lat",
+          "label": "Latitude",
+          "kind": "number",
+          "required": true,
+          "does": "Latitude in degrees north, from -90 to 90.",
+          "min": -90,
+          "max": 90
+        },
+        {
+          "key": "lon",
+          "label": "Longitude",
+          "kind": "number",
+          "required": true,
+          "does": "Longitude in degrees east, from -180 to 180.",
+          "min": -180,
+          "max": 180
+        }
+      ],
+      "returns": "An object with the place and a list of days.",
+      "effects": [
+        "network"
+      ],
+      "needs": [
+        "internet:fetch@api.open-meteo.com"
+      ]
+    }
+  ],
+  "fills": [
+    {
+      "plugin": "automation",
+      "point": "trigger",
+      "why": "adds the trigger \"A new weather warning\"",
+      "claims": []
+    }
+  ],
+  "uses": [
+    "automation"
+  ],
+  "credits": [
+    {
+      "name": "Open-Meteo",
+      "what": "Forecasts and the sunshine forecast used for solar battery predictions, fetched by the Weather and Telemetry plugins.",
+      "terms": "Creative Commons Attribution 4.0 for the data; the free service is for non-commercial use",
+      "credit": "Weather data by Open-Meteo.com",
+      "home": "https://open-meteo.com/en/licence"
+    },
+    {
+      "name": "RainViewer",
+      "what": "Rain radar and satellite cloud images in the Weather plugin.",
+      "terms": "RainViewer's free terms of use (personal, educational and small community projects)",
+      "credit": "Weather data by RainViewer (rainviewer.com)",
+      "home": "https://www.rainviewer.com/api.html"
+    },
+    {
+      "name": "Iowa Environmental Mesonet",
+      "what": "United States radar composites in the Weather plugin.",
+      "terms": "Public domain, may be used freely; credit is appreciated",
+      "credit": "Iowa Environmental Mesonet of Iowa State University",
+      "home": "https://mesonet.agron.iastate.edu/disclaimer.php"
+    },
+    {
+      "name": "NOAA and the National Weather Service",
+      "what": "United States warnings, forecasts, radar, fronts and river forecasts (api.weather.gov, NOAA map services, nowCOAST, the National Water Prediction Service), in the Weather, Places and TAK hazards plugins.",
+      "terms": "Public domain (works of the United States government)",
+      "credit": "NOAA / National Weather Service",
+      "home": "https://www.weather.gov/disclaimer"
+    },
+    {
+      "name": "National Interagency Fire Center",
+      "what": "Current wildfire locations and outlines, in the Weather and TAK hazards plugins.",
+      "terms": "United States government open data; see the NIFC open data site for its terms",
+      "credit": "National Interagency Fire Center",
+      "home": "https://data-nifc.opendata.arcgis.com/"
+    },
+    {
+      "name": "Environment and Climate Change Canada",
+      "what": "Canadian weather maps and warnings, and the Water Survey of Canada's river gauges.",
+      "terms": "Open Government Licence - Canada",
+      "credit": "Contains information licensed under the Open Government Licence - Canada.",
+      "home": "https://open.canada.ca/en/open-government-licence-canada"
+    },
+    {
+      "name": "OpenWeather",
+      "what": "Optional weather map layers in the Weather plugin, shown only when an administrator adds a key.",
+      "terms": "OpenWeather's terms; the data is under the Open Database License and asks for credit",
+      "credit": "Weather data provided by OpenWeather",
+      "home": "https://openweathermap.org/"
+    }
+  ],
+  "notifications": [
+    {
+      "kind": "warning",
+      "label": "Weather warnings",
+      "default": true,
+      "max_level": "urgent"
+    }
+  ],
+  "direct_connections": [
+    {
+      "file": "server/custom.py",
+      "calls": 1,
+      "host": "the host name of a map an administrator adds",
+      "port": "none (a name lookup only)",
+      "purpose": "Looks up the name of a map an administrator adds, to refuse addresses on this machine or a private network; made only after rfblur has allowed outside use."
+    }
+  ]
+}

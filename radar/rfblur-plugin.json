@@ -1,0 +1,27 @@
+{
+  "manifest": 2,
+  "id": "radar",
+  "name": "Radar",
+  "version": "1.0.0",
+  "api": 2,
+  "interface": 3,
+  "rfblur": ">=0.99",
+  "machine": "any",
+  "author": "The rfblur project",
+  "license": "GPL-3.0-only",
+  "project": "https://github.com/counterbind/rfblur-plugins/tree/main/radar",
+  "about": "Nodes near this server on a radar-style display, north up",
+  "icon": "🎯",
+  "kind": [
+    "frame"
+  ],
+  "requires": [
+    "nodes:read",
+    "positions:read",
+    "location:read"
+  ],
+  "optional": [],
+  "on": true,
+  "lite": false,
+  "depends": []
+}

@@ -1,0 +1,114 @@
+{
+ "manifest": 2,
+ "id": "structures",
+ "name": "Places",
+ "version": "1.4.1",
+ "api": 2,
+ "interface": 3,
+ "rfblur": ">=0.99",
+ "machine": "any",
+ "author": "The rfblur project",
+ "license": "GPL-3.0-only",
+ "project": "https://github.com/counterbind/rfblur-plugins/tree/main/structures",
+ "about": "Police, fire, hospitals, clinics, pharmacies, shelters, schools, groceries, fuel, drinking water and more on the map, with phone numbers where a source has them, and a list of emergency numbers near you. Also defibrillators, fire hydrants, EV charging, libraries and community places, named summits, passes, falls and springs, dams colored by hazard potential, power plants, and stream gauges with their latest readings when online. Shelter locations from FEMA (unknown status, may not be open), and public lands from PAD-US colored by public access. From place files for each administrative division (OpenStreetMap, HRSA, NCES schools, GNIS names, NREL fuel stations, IMLS libraries, FEMA shelter locations, the National Inventory of Dams, EIA power plants, Statistics Canada, and Overture's places if you choose), the USGS National Structures Dataset, and your own lists, including the CMS hospital file. The same place from several sources is shown once. Works offline once fetched",
+ "icon": "📍",
+ "kind": ["server", "page"],
+ "routes": ["/api/structures"],
+ "requires": ["map:draw", "internet:fetch@tnmaccess.nationalmap.gov,prd-tnm.s3.amazonaws.com"],
+ "optional": [
+  {"scope": "location:read", "why": "list the emergency numbers near this server's own position"},
+  {"scope": "places:read", "why": "find a municipality to list the numbers near, and put a list's rows without a position at their municipality"},
+  {"scope": "internet:fetch@github.com,objects.githubusercontent.com,release-assets.githubusercontent.com", "why": "fetch the rfblur project's place files, from this page"},
+  {"scope": "internet:fetch@api.waterdata.usgs.gov,api.water.noaa.gov,api.weather.gc.ca", "why": "show stream gauges' latest water level, flow and flood stage (USGS, NOAA, Water Survey of Canada), only for gauges on the map and never while rfblur is dark"},
+  {"scope": "internet:fetch@gis.fema.gov", "why": "get the latest list of shelter locations from FEMA when an administrator presses the button (where shelters can be, never whether one is open)"}
+ ],
+ "depends": [],
+ "on": false,
+ "lite": false,
+ "credits": [
+  {
+   "name": "OpenStreetMap",
+   "what": "Map data in the map tiles, the route engine's road and trail data, and the place search of the route planner's own map layers.",
+   "terms": "Open Database License (ODbL) 1.0",
+   "credit": "© OpenStreetMap contributors",
+   "home": "https://www.openstreetmap.org/copyright"
+  },
+  {
+   "name": "Geofabrik OpenStreetMap extracts",
+   "what": "The OpenStreetMap extracts the Places plugin's place files are built from.",
+   "terms": "Open Database License (ODbL) 1.0",
+   "credit": "© OpenStreetMap contributors; extracts by Geofabrik",
+   "home": "https://download.geofabrik.de/"
+  },
+  {
+   "name": "Overture Maps Foundation",
+   "what": "Places (points of interest) in the Places plugin's place files.",
+   "terms": "The places data: Community Data License Agreement - Permissive 2.0, with its sources' notices",
+   "credit": "Places data from the Overture Maps Foundation",
+   "home": "https://docs.overturemaps.org/attribution/"
+  },
+  {
+   "name": "United States Geological Survey",
+   "what": "Earthquakes, stream gauges, The National Map (elevation, structures and base maps), 3D Elevation Program data and PAD-US protected and public lands.",
+   "terms": "Public domain (works of the United States government); USGS asks for credit",
+   "credit": "Courtesy of the U.S. Geological Survey",
+   "home": "https://www.usgs.gov/information-policies-and-instructions/acknowledging-or-crediting-usgs"
+  },
+  {
+   "name": "FEMA",
+   "what": "Shelter locations (where shelters can be, never whether one is open) and the USA Structures building outlines.",
+   "terms": "United States government data; read FEMA's terms for the dataset before passing the data on",
+   "credit": "FEMA",
+   "home": "https://gis.fema.gov/"
+  },
+  {
+   "name": "US Army Corps of Engineers: National Inventory of Dams",
+   "what": "Dams, with their hazard class, in the Places plugin.",
+   "terms": "United States government data; read the NID's terms before passing the data on",
+   "credit": "U.S. Army Corps of Engineers, National Inventory of Dams",
+   "home": "https://nid.sec.usace.army.mil/"
+  },
+  {
+   "name": "US Energy Information Administration",
+   "what": "Power plants in the Places plugin.",
+   "terms": "Public domain (a work of the United States government)",
+   "credit": "U.S. Energy Information Administration",
+   "home": "https://www.eia.gov/"
+  },
+  {
+   "name": "IMLS, NCES, HRSA and CMS",
+   "what": "Libraries (Institute of Museum and Library Services), schools (National Center for Education Statistics), health centers (Health Resources and Services Administration) and hospitals (Centers for Medicare & Medicaid Services), in the Places plugin.",
+   "terms": "Public information of the United States government",
+   "credit": "",
+   "home": "https://www.imls.gov/"
+  },
+  {
+   "name": "National Laboratory of the Rockies (NREL) Alternative Fuels Data Center",
+   "what": "Electric vehicle charging stations in the Places plugin.",
+   "terms": "Public information of the United States government; fetched with the administrator's own key",
+   "credit": "U.S. Department of Energy, Alternative Fuels Data Center",
+   "home": "https://afdc.energy.gov/"
+  },
+  {
+   "name": "Statistics Canada",
+   "what": "Canadian places and facilities in the Places plugin.",
+   "terms": "Statistics Canada Open Licence",
+   "credit": "Contains information licensed under the Statistics Canada Open Licence.",
+   "home": "https://www.statcan.gc.ca/en/reference/licence"
+  },
+  {
+   "name": "Environment and Climate Change Canada",
+   "what": "Canadian weather maps and warnings, and the Water Survey of Canada's river gauges.",
+   "terms": "Open Government Licence - Canada",
+   "credit": "Contains information licensed under the Open Government Licence - Canada.",
+   "home": "https://open.canada.ca/en/open-government-licence-canada"
+  },
+  {
+   "name": "NOAA and the National Weather Service",
+   "what": "United States warnings, forecasts, radar, fronts and river forecasts (api.weather.gov, NOAA map services, nowCOAST, the National Water Prediction Service), in the Weather, Places and TAK hazards plugins.",
+   "terms": "Public domain (works of the United States government)",
+   "credit": "NOAA / National Weather Service",
+   "home": "https://www.weather.gov/disclaimer"
+  }
+ ]
+}

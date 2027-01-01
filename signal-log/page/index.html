@@ -1,0 +1,94 @@
+<!-- name: Signal log -->
+<!-- about: Signal quality for each node: the latest packets with their signal readings, and a summary by node -->
+<!-- icon: 📶 -->
+<!-- needs: nodes packets -->
+<h2>Signal log</h2>
+<div class="row small" style="margin-bottom:0.6em"><select id="radio" style="width:auto"></select><span class="soft grow" id="note"></span><button id="csv">Export CSV</button></div>
+<div class="scroll"><table><thead><tr id="heads"></tr></thead><tbody id="rows"></tbody></table></div>
+<div id="csvbox" hidden><p class="small soft">If no file was saved, copy the text below into a file named signal-log.csv.</p><textarea id="csvtext" readonly rows="8" style="width:100%;box-sizing:border-box" aria-label="CSV text"></textarea></div>
+<p class="soft" id="none"></p>
+<style>
+  .scroll { overflow-x: auto; max-width: 100%; } .scroll td, .scroll th { white-space: nowrap; }
+  th button { border: 0; background: none; padding: 0; font: inherit; font-weight: 600; color: inherit; cursor: pointer; white-space: nowrap; }
+  th[aria-sort="ascending"] button::after { content: ' ▲'; font-size: 0.75em; }
+  th[aria-sort="descending"] button::after { content: ' ▼'; font-size: 0.75em; }
+</style>
+<script>
+  const $ = (id) => document.getElementById(id)
+  let log = [], names = {}
+  const clock = (t) => rfblur.clock(t)
+  // every column sorts, either way: [key, heading, value to sort by, the way a first click takes]; empty values go last
+  const COLS = [
+    ['node', 'Node', (r) => names[r.id] || r.id, 'ascending'],
+    ['n', 'Packets', (r) => r.n, 'ascending'],
+    ['snr', 'Latest SNR', (r) => r.snr, 'ascending'],
+    ['best', 'Best', (r) => r.best, 'ascending'],
+    ['worst', 'Worst', (r) => r.worst, 'ascending'],
+    ['rssi', 'Latest RSSI', (r) => r.rssi, 'ascending'],
+    ['hops', 'Hops', (r) => r.hops, 'ascending'],
+    ['t', 'Last heard', (r) => r.t, 'descending'],
+  ]
+  let sort = { key: 't', dir: 'descending' }
+  const none = (v) => v == null || v === ''
+  function order(list) {
+    const by = (COLS.find((c) => c[0] === sort.key) || COLS[7])[2], dir = sort.dir === 'descending' ? -1 : 1
+    return [...list].sort((a, b) => {
+      const x = by(a), y = by(b)
+      if (none(x) || none(y)) return none(x) - none(y)
+      return (typeof x === 'number' && typeof y === 'number' ? x - y : String(x).localeCompare(String(y), undefined, { numeric: true, sensitivity: 'base' })) * dir || b.t - a.t
+    })
+  }
+  function heads() {
+    const tr = $('heads'); tr.textContent = ''
+    for (const [key, label, , first] of COLS) {
+      const th = document.createElement('th'), b = document.createElement('button')
+      b.type = 'button'; b.textContent = label
+      th.setAttribute('aria-sort', sort.key === key ? sort.dir : 'none')
+      b.onclick = () => { sort = sort.key === key ? { key, dir: sort.dir === 'ascending' ? 'descending' : 'ascending' } : { key, dir: first }; rfblur.store.set('sort', sort); heads(); draw() }
+      th.append(b); tr.append(th)
+    }
+  }
+  function draw() {
+    const by = {}
+    for (const p of log) {
+      if (p.dir !== 'rx' || !p.src || p.snr == null) continue
+      const r = by[p.src] ||= { id: p.src, n: 0, best: -99, worst: 99, snr: null, rssi: null, hops: null, t: 0 }
+      r.n++; r.best = Math.max(r.best, p.snr); r.worst = Math.min(r.worst, p.snr)
+      if (p.t >= r.t) { r.t = p.t; r.snr = p.snr; r.rssi = p.rssi; r.hops = p.hops }
+    }
+    const list = order(Object.values(by)), rows = $('rows'); rows.textContent = ''
+    $('none').textContent = list.length ? '' : 'No packets with a signal reading yet. Radios that do not report signal readings (for example Reticulum) show nothing here.'
+    $('note').textContent = log.length + ' packets analyzed'
+    for (const r of list) {
+      const tr = document.createElement('tr')
+      for (const t of [names[r.id] || r.id, r.n, r.snr + ' dB', r.best + ' dB', r.worst + ' dB', r.rssi != null ? r.rssi + ' dBm' : '', r.hops == null ? '' : r.hops === 0 ? 'direct' : r.hops, clock(r.t)]) { const td = document.createElement('td'); td.textContent = t; tr.append(td) }
+      if (tr.firstChild) { tr.firstChild.textContent = ''; tr.firstChild.append(rfblur.nodeLink({ radio: $('radio').value, id: r.id, name: names[r.id] || r.id })) }
+      tr.style.cursor = 'pointer'; tr.onclick = () => rfblur.open({ node: { radio: $('radio').value, id: r.id } })
+      rows.append(tr)
+    }
+  }
+  async function load() {
+    const rid = $('radio').value
+    if (!rid) return
+    const [pk, nodes] = await Promise.all([rfblur.packets({ radio: rid, limit: 500 }), rfblur.nodes()])
+    names = {}; for (const n of nodes) if (n.radio === rid) names[n.id] = n.name
+    log = pk; draw()
+  }
+  $('csv').onclick = () => {
+    // a text starting with = + - @ (or a tab or a return) would run as a formula in a spreadsheet: node names come from strangers
+    const q = (v) => { let s = String(v ?? ''); if (typeof v !== 'number' && /^[=+\-@\t\r]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"' }
+    const text = 'time,node,name,snr_db,rssi_dbm,hops,kind\n' + log.filter((p) => p.dir === 'rx' && p.snr != null).map((p) => [new Date(p.t * 1000).toISOString(), p.src, names[p.src] || '', p.snr, p.rssi, p.hops, p.kind].map(q).join(',')).join('\n') + '\n'
+    if (rfblur.download) return rfblur.download('signal-log.csv', text, 'text/csv')
+    // a locked frame may not be allowed to save a file: the text is shown as well, to copy
+    const a = document.createElement('a'); a.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(text); a.download = 'signal-log.csv'; a.click()
+    $('csvtext').value = text; $('csvbox').hidden = false
+  }
+  Promise.all([rfblur.radios(), rfblur.store.get('sort', null)]).then(([rs, s]) => {
+    if (s && COLS.some((c) => c[0] === s.key) && ['ascending', 'descending'].includes(s.dir)) sort = s
+    heads()
+    for (const r of rs) { const o = document.createElement('option'); o.value = r.id; o.textContent = r.name; $('radio').append(o) }
+    $('radio').onchange = load; load()
+  })
+  let t = null
+  rfblur.on('packet', (p) => { if (p.radio_id && p.radio_id !== $('radio').value) return; log.unshift(p); if (log.length > 2000) log.length = 1500; if (!t) t = setTimeout(() => { t = null; draw() }, 2000) })
+</script>

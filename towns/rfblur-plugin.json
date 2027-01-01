@@ -1,0 +1,26 @@
+{
+  "manifest": 2,
+  "id": "towns",
+  "name": "Municipalities",
+  "version": "1.0.2",
+  "api": 2,
+  "interface": 3,
+  "rfblur": ">=0.99",
+  "machine": "any",
+  "author": "The rfblur project",
+  "license": "GPL-3.0-only",
+  "project": "https://github.com/counterbind/rfblur-plugins/tree/main/towns",
+  "about": "The municipality locator: municipalities near this server with distance and bearing, and search by name",
+  "icon": "🏘️",
+  "kind": [
+    "frame"
+  ],
+  "requires": [
+    "places:read",
+    "location:read"
+  ],
+  "optional": [],
+  "on": true,
+  "lite": false,
+  "depends": []
+}

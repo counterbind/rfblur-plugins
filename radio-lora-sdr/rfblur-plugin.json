@@ -1,0 +1,55 @@
+{
+ "manifest": 2,
+ "id": "radio-lora-sdr",
+ "name": "LoRa by SDR",
+ "version": "1.0.4",
+ "api": 2,
+ "interface": 3,
+ "rfblur": ">=0.99",
+ "machine": "any",
+ "author": "The rfblur project",
+ "license": "GPL-3.0-only",
+ "project": "https://github.com/counterbind/rfblur-plugins/tree/main/radio-lora-sdr",
+ "about": "Receive Meshtastic LoRa traffic with a software-defined radio (receive only)",
+ "icon": "📻",
+ "kind": [
+  "driver"
+ ],
+ "protocols": {
+  "lora-sdr": {
+   "name": "LoRa by SDR (receive only)",
+   "prefix": "sd",
+   "module": "rfdrv_lora_sdr.lora_sdr",
+   "class": "LoraSdrDriver",
+   "settings": [
+    {
+     "key": "name",
+     "label": "Name shown for this listener",
+     "kind": "text"
+    },
+    {
+     "key": "channels",
+     "label": "Channels to decode",
+     "kind": "channels"
+    }
+   ]
+  }
+ },
+ "streams": [
+  {
+   "kind": "lora-sdr",
+   "form": "lora-sdr:listen:",
+   "feeds": "radio",
+   "sends": false,
+   "keep_in_dark": true
+  }
+ ],
+ "depends": [
+  "radio-meshtastic",
+  "radio-meshtastic-mqtt"
+ ],
+ "requires": [],
+ "optional": [],
+ "on": false,
+ "lite": false
+}

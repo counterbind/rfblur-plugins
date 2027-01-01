@@ -1,0 +1,6 @@
+cb-loom @ https://github.com/counterbind/cb-loom/releases/download/v0.99.4/cb_loom-0.99.4-py3-none-any.whl
+cb-loom-voice @ https://github.com/counterbind/cb-loom-voice/releases/download/v0.99.4/cb_loom_voice-0.99.4-py3-none-any.whl
+cb-loom-library @ https://github.com/counterbind/cb-loom-library/releases/download/v0.99.4/cb_loom_library-0.99.4-py3-none-any.whl
+# what LXST needs (LXST itself is fetched with Get it: its license forbids shipping it)
+pycodec2>=4.1.0
+audioop-lts>=0.2.1

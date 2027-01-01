@@ -1,0 +1,77 @@
+{
+ "manifest": 2,
+ "id": "radio-iridium",
+ "name": "Iridium",
+ "version": "1.0.7",
+ "api": 2,
+ "interface": 3,
+ "rfblur": ">=0.99",
+ "machine": "any",
+ "author": "The rfblur project",
+ "license": "GPL-3.0-only",
+ "project": "https://github.com/counterbind/rfblur-plugins/tree/main/radio-iridium",
+ "about": "Iridium short burst data through a satellite modem. Carrier data rates apply. How the modem's message counter behaves on a mailbox check is not verified on a real modem: a text sent again after a lost answer is held back only when the counter shows it went out, and may otherwise arrive twice.",
+ "icon": "🛰",
+ "kind": [
+  "driver"
+ ],
+ "protocols": {
+  "iridium": {
+   "name": "Iridium satellite",
+   "prefix": "ir",
+   "module": "rfdrv_iridium.iridium_driver",
+   "class": "IridiumDriver",
+   "settings": [
+    {
+     "key": "check_min",
+     "label": "Check for messages every (minutes)",
+     "kind": "number",
+     "min": 0,
+     "max": 1440,
+     "default": 0,
+     "hint": "0: only when you check manually. Automatic checks are not held back when the budget is used up, and they may use credits when a text is waiting. The shortest interval is 5 minutes."
+    },
+    {
+     "key": "credit_bytes",
+     "label": "Bytes for one credit",
+     "kind": "number",
+     "min": 1,
+     "max": 1000,
+     "default": 50,
+     "hint": "RockBLOCK counts one credit for each 50 bytes. Another service may count differently: set it here. The count may differ from the bill."
+    }
+   ]
+  }
+ },
+ "streams": [
+  {
+   "kind": "iridium",
+   "form": "iridium:stream:",
+   "feeds": "radio",
+   "sends": true,
+   "needs_input": true
+  }
+ ],
+ "depends": [],
+ "requires": [],
+ "optional": [],
+ "on": false,
+ "lite": false,
+ "costs": [
+  {
+   "id": "credit",
+   "unit": "credit",
+   "about": "Texts sent and received use credits of the satellite account (RockBLOCK: one per 50 bytes); whether an empty mailbox check costs depends on the service. This count may differ from the bill.",
+   "gates": [
+    "send",
+    "action:check"
+   ],
+   "needs": 1,
+   "most": 20,
+   "per": {
+    "bytes": 50,
+    "option": "credit_bytes"
+   }
+  }
+ ]
+}

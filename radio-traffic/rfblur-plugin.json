@@ -1,0 +1,391 @@
+{
+ "manifest": 2,
+ "id": "radio-traffic",
+ "name": "Aircraft and ships",
+ "version": "1.3.2",
+ "api": 2,
+ "interface": 3,
+ "rfblur": ">=0.99.1",
+ "machine": "any",
+ "author": "The rfblur project",
+ "license": "GPL-3.0-only",
+ "project": "https://github.com/counterbind/rfblur-plugins/tree/main/radio-traffic",
+ "about": "Aircraft (ADS-B) and ships (AIS) from decoders on the network, or from free online services (adsb.lol, adsb.fi, Open Waters)",
+ "icon": "✈️",
+ "kind": [
+  "driver"
+ ],
+ "protocols": {
+  "adsb": {
+   "name": "Aircraft (ADS-B)",
+   "prefix": "ac",
+   "module": "rfdrv_traffic.traffic",
+   "class": "AdsbDriver",
+   "services": [
+    {
+     "id": "adsb.lol",
+     "name": "adsb.lol",
+     "key": "optional",
+     "site": "https://www.adsb.lol",
+     "terms": "https://api.adsb.lol/docs",
+     "credit": "Aircraft from adsb.lol, open data under the ODbL 1.0.",
+     "personal_only": false,
+     "url": "https://api.adsb.lol/v2/point/{lat}/{lon}/{radius_nm}",
+     "key_header": "x-api-key",
+     "max_radius_km": 463,
+     "tiers": [
+      {
+       "id": "none",
+       "name": "No key: 500 requests a day",
+       "min_every_s": 180
+      },
+      {
+       "id": "free",
+       "name": "Free key: 1,000 a day",
+       "min_every_s": 90
+      },
+      {
+       "id": "feeder",
+       "name": "Feeder key: 7,200 a day",
+       "min_every_s": 15
+      }
+     ]
+    },
+    {
+     "id": "adsb.fi",
+     "name": "adsb.fi",
+     "key": "none",
+     "site": "https://adsb.fi",
+     "terms": "https://github.com/adsbfi/opendata",
+     "credit": "Aircraft from adsb.fi (https://adsb.fi), for personal, non-commercial use.",
+     "personal_only": true,
+     "url": "https://opendata.adsb.fi/api/v3/lat/{lat}/lon/{lon}/dist/{radius_nm}",
+     "max_radius_km": 463,
+     "tiers": [
+      {
+       "id": "none",
+       "name": "No key: one request a second at most",
+       "min_every_s": 10
+      }
+     ]
+    }
+   ],
+   "settings": [
+    {
+     "key": "key",
+     "label": "API key (optional)",
+     "kind": "secret",
+     "conn": "adsb:online:adsb.lol",
+     "section": "Online service",
+     "hint": "From adsb.lol's request form, or as a feeder. Leave empty to use it without a key."
+    },
+    {
+     "key": "tier",
+     "label": "Key type",
+     "kind": "choice",
+     "conn": "adsb:online:adsb.lol",
+     "section": "Online service",
+     "default": "none",
+     "choices": [
+      [
+       "none",
+       "No key: 500 requests a day"
+      ],
+      [
+       "free",
+       "Free key: 1,000 a day"
+      ],
+      [
+       "feeder",
+       "Feeder key: 7,200 a day"
+      ]
+     ]
+    },
+    {
+     "key": "every_s",
+     "label": "Check every",
+     "kind": "choice",
+     "conn": "adsb:online:adsb.lol",
+     "section": "Online service",
+     "default": 180,
+     "choices": [
+      [
+       15,
+       "15 seconds (feeder key)"
+      ],
+      [
+       30,
+       "30 seconds (feeder key)"
+      ],
+      [
+       90,
+       "1½ minutes (with a key)"
+      ],
+      [
+       180,
+       "3 minutes"
+      ],
+      [
+       300,
+       "5 minutes"
+      ],
+      [
+       600,
+       "10 minutes"
+      ]
+     ],
+     "hint": "rfblur never asks more often than the key type allows."
+    },
+    {
+     "key": "every_s",
+     "label": "Check every",
+     "kind": "choice",
+     "conn": "adsb:online:adsb.fi",
+     "section": "Online service",
+     "default": 30,
+     "choices": [
+      [
+       10,
+       "10 seconds"
+      ],
+      [
+       30,
+       "30 seconds"
+      ],
+      [
+       60,
+       "1 minute"
+      ],
+      [
+       300,
+       "5 minutes"
+      ]
+     ]
+    },
+    {
+     "key": "radius_km",
+     "label": "Radius around the home base",
+     "kind": "choice",
+     "conn": "adsb:online:",
+     "section": "Online service",
+     "default": 100,
+     "choices": [
+      [
+       25,
+       "25 km"
+      ],
+      [
+       50,
+       "50 km"
+      ],
+      [
+       100,
+       "100 km"
+      ],
+      [
+       250,
+       "250 km"
+      ],
+      [
+       460,
+       "460 km (the most these services allow)"
+      ]
+     ]
+    },
+    {
+     "key": "routes",
+     "label": "Fetch flight origin and destination automatically",
+     "kind": "bool",
+     "conn": "adsb:",
+     "section": "Flights' routes",
+     "default": false,
+     "hint": "An aircraft sends its call sign, not its route. When enabled, rfblur fetches the Virtual Radar Server project's public route files from GitHub (public domain), one airline at a time, and reads origin and destination from them. Airline flights mostly; a route can be out of date. When disabled, nothing is looked up. A receiver plugged into a companion (a USB device) has no network, so it never looks up routes."
+    }
+   ]
+  },
+  "uat": {
+   "name": "Aircraft (UAT 978)",
+   "prefix": "ua",
+   "module": "rfdrv_traffic.traffic",
+   "class": "UatDriver"
+  },
+  "ais": {
+   "name": "Ships (AIS)",
+   "prefix": "sh",
+   "module": "rfdrv_traffic.traffic",
+   "class": "AisDriver",
+   "services": [
+    {
+     "id": "openwaters",
+     "name": "Open Waters",
+     "key": "optional",
+     "site": "https://openwaters.io/ais/",
+     "terms": "https://openwaters.io/api/ais/",
+     "credit": "Ships from Open Waters AIS (https://openwaters.io/ais/) and the receivers that feed it; free for personal, non-commercial use.",
+     "personal_only": true,
+     "url": "https://ais.openwaters.io/v1/vessels?bbox={s},{w},{n},{e}",
+     "key_header": "Authorization",
+     "key_prefix": "Bearer ",
+     "max_radius_km": 500,
+     "tiers": [
+      {
+       "id": "none",
+       "name": "No token: areas up to 100 square degrees",
+       "min_every_s": 30,
+       "max_area_sq_deg": 100
+      },
+      {
+       "id": "personal",
+       "name": "Personal token: areas up to 400 square degrees",
+       "min_every_s": 15,
+       "max_area_sq_deg": 400
+      }
+     ]
+    }
+   ],
+   "settings": [
+    {
+     "key": "key",
+     "label": "Personal token (optional)",
+     "kind": "secret",
+     "conn": "ais:online:openwaters",
+     "section": "Online service",
+     "hint": "Made on openwaters.io. Leave empty to use it without one."
+    },
+    {
+     "key": "tier",
+     "label": "Token",
+     "kind": "choice",
+     "conn": "ais:online:openwaters",
+     "section": "Online service",
+     "default": "none",
+     "choices": [
+      [
+       "none",
+       "No token: areas up to 100 square degrees"
+      ],
+      [
+       "personal",
+       "Personal token: areas up to 400 square degrees"
+      ]
+     ]
+    },
+    {
+     "key": "every_s",
+     "label": "Check every",
+     "kind": "choice",
+     "conn": "ais:online:openwaters",
+     "section": "Online service",
+     "default": 60,
+     "choices": [
+      [
+       15,
+       "15 seconds (with a token)"
+      ],
+      [
+       30,
+       "30 seconds"
+      ],
+      [
+       60,
+       "1 minute"
+      ],
+      [
+       300,
+       "5 minutes"
+      ]
+     ],
+     "hint": "rfblur never asks more often than the token allows."
+    },
+    {
+     "key": "radius_km",
+     "label": "Radius around the home base",
+     "kind": "choice",
+     "conn": "ais:online:",
+     "section": "Online service",
+     "default": 100,
+     "choices": [
+      [
+       25,
+       "25 km"
+      ],
+      [
+       50,
+       "50 km"
+      ],
+      [
+       100,
+       "100 km"
+      ],
+      [
+       250,
+       "250 km"
+      ],
+      [
+       500,
+       "500 km (with a token)"
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "streams": [
+  {
+   "kind": "adsb",
+   "form": "adsb:sbs:",
+   "feeds": "radio",
+   "sends": false,
+   "keep_in_dark": true
+  },
+  {
+   "kind": "uat",
+   "form": "uat:json:",
+   "feeds": "radio",
+   "sends": false,
+   "keep_in_dark": true
+  },
+  {
+   "kind": "ais",
+   "form": "ais:tcp:",
+   "feeds": "radio",
+   "sends": false,
+   "keep_in_dark": true
+  }
+ ],
+ "depends": [],
+ "requires": [],
+ "optional": [],
+ "on": false,
+ "lite": false,
+ "credits": [
+  {
+   "name": "adsb.lol",
+   "what": "Aircraft positions for the Traffic radio kind.",
+   "terms": "Open Database License (ODbL) 1.0",
+   "credit": "Aircraft from adsb.lol, open data under the ODbL 1.0.",
+   "home": "https://www.adsb.lol/"
+  },
+  {
+   "name": "adsb.fi",
+   "what": "Aircraft positions for the Traffic radio kind.",
+   "terms": "Personal, non-commercial use",
+   "credit": "Aircraft from adsb.fi (https://adsb.fi), for personal, non-commercial use.",
+   "home": "https://github.com/adsbfi/opendata"
+  },
+  {
+   "name": "Open Waters AIS",
+   "what": "Ship positions for the Traffic radio kind.",
+   "terms": "Personal, non-commercial use",
+   "credit": "Ships from Open Waters AIS (https://openwaters.io/ais/) and the receivers that feed it.",
+   "home": "https://openwaters.io/ais/"
+  },
+  {
+   "name": "Virtual Radar Server standing data",
+   "what": "Aircraft, airline, airport and route details the Traffic radio kind adds to aircraft positions.",
+   "terms": "Creative Commons Zero 1.0 (public domain)",
+   "credit": "",
+   "home": "https://github.com/vradarserver/standing-data"
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "manifest": 2,
+ "id": "approve-demo",
+ "name": "Approval demo",
+ "version": "0.1.1",
+ "api": 2,
+ "interface": 3,
+ "rfblur": ">=0.99.3.8",
+ "machine": "any",
+ "author": "The rfblur project",
+ "license": "GPL-3.0-only",
+ "project": "https://github.com/counterbind/rfblur-plugins/tree/main/approve-demo",
+ "about": "Asks the person using it to confirm an action, and does the action only if they click the answer on rfblur's own page. It shows that the question is drawn by rfblur, that the plugin cannot answer for anyone, and that an unanswered question counts as a refusal. It can also ask the person to allow one signing with their key while they are away. A working example of ctx.ask_person for plugin authors",
+ "icon": "🙋",
+ "kind": ["server"],
+ "routes": ["/api/approve-demo"],
+ "requires": ["people:ask", "crypto:use@note"],
+ "optional": [],
+ "keys": [
+  {
+   "name": "note",
+   "alg": "ed25519",
+   "per": "person",
+   "use": "approve-demo",
+   "about": "Signs the short text of a note you approved, to show that a plugin can use your key once, only after you confirm it in a question rfblur draws. The signature is shown here and kept nowhere.",
+   "exportable": false
+  }
+ ],
+ "depends": [],
+ "on": false,
+ "lite": false
+}

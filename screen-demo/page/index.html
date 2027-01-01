@@ -1,0 +1,56 @@
+<!-- name: Program screen demo -->
+<!-- about: Shows another program's own screen on a canvas and sends back clicks -->
+<!-- icon: 🖥️ -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body { margin: 0; padding: .6em; box-sizing: border-box; max-width: 100%; }
+  #scr { display: block; width: 100%; height: auto; border: 1px solid var(--line, #8886); border-radius: 6px; background: #000; touch-action: manipulation; }
+  .row { display: flex; flex-wrap: wrap; gap: .5em; align-items: center; margin: .5em 0; }
+  button { min-height: 44px; }
+  #state { overflow-wrap: anywhere; }
+</style>
+<h2>Program screen demo</h2>
+<p class="soft small">This is another program's screen, drawn here as a picture. A click on it is sent to the program; nothing else of yours is.</p>
+<div class="row"><button id="go" class="primary">Connect</button><button id="stop" disabled>Disconnect</button><button id="save" disabled>Save the last click</button><span class="soft grow" id="state" role="status">Not connected.</span></div>
+<canvas id="scr" width="320" height="200" aria-label="The program's screen" tabindex="0"></canvas>
+<script>
+  // What the program sends: a frame is 8 bytes (width, height as 32-bit numbers, big end first) and then width x height x 4 bytes of pixels (red, green, blue, alpha). The
+  // page takes nothing else from it and draws no more than 1024 x 1024.
+  const $ = (id) => document.getElementById(id)
+  const cv = $('scr'), g = cv.getContext('2d')
+  let ws = null, buf = new Uint8Array(0), last = ''
+  const state = (t) => { $('state').textContent = t }
+  const ended = () => { ws = null; $('go').disabled = false; $('stop').disabled = true }
+  const take = (chunk) => {
+    const n = new Uint8Array(buf.length + chunk.length); n.set(buf); n.set(chunk, buf.length); buf = n
+    for (;;) {
+      if (buf.length < 8) return
+      const dv = new DataView(buf.buffer, buf.byteOffset, 8), w = dv.getUint32(0), h = dv.getUint32(4)
+      if (w < 1 || h < 1 || w > 1024 || h > 1024) { state('The program sent a screen that is too large.'); ws && ws.close(1000, ''); buf = new Uint8Array(0); return }
+      const need = 8 + w * h * 4
+      if (buf.length < need) return
+      cv.width = w; cv.height = h
+      g.putImageData(new ImageData(new Uint8ClampedArray(buf.slice(8, need)), w, h), 0, 0)
+      buf = buf.slice(need)
+    }
+  }
+  $('go').onclick = () => {
+    if (ws) return
+    buf = new Uint8Array(0); last = ''
+    ws = rfblur.socket('screen'); ws.binaryType = 'arraybuffer'
+    $('go').disabled = true; $('stop').disabled = false; state('Connecting…')
+    ws.onopen = () => { state('Connected.'); $('save').disabled = false }
+    ws.onmessage = (e) => { if (typeof e.data !== 'string') take(new Uint8Array(e.data)) }
+    ws.onclose = (e) => { state(e.reason || 'Not connected.'); ended() }
+  }
+  $('stop').onclick = () => { if (ws) ws.close(1000, '') }
+  // a click on the picture is sent as its place on the program's own screen
+  cv.addEventListener('click', (e) => {
+    if (!ws || ws.readyState !== 1) return
+    const r = cv.getBoundingClientRect()
+    const x = Math.min(cv.width - 1, Math.max(0, Math.round((e.clientX - r.left) * cv.width / r.width))), y = Math.min(cv.height - 1, Math.max(0, Math.round((e.clientY - r.top) * cv.height / r.height)))
+    last = x + ' ' + y; ws.send('click ' + last + '\n')
+  })
+  // saving goes through the page around this one: a plain text file, only when a person presses the button
+  $('save').onclick = () => rfblur.download('screen-note.txt', last ? 'Last click on the program screen: ' + last : 'No click yet.', 'text/plain').then(() => state('Saved.'), (e) => state(e.message))
+</script>

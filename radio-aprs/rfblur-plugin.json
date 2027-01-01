@@ -1,0 +1,91 @@
+{
+ "manifest": 2,
+ "id": "radio-aprs",
+ "name": "APRS",
+ "version": "1.3.2",
+ "api": 2,
+ "interface": 3,
+ "rfblur": ">=0.99.3.8",
+ "machine": "any",
+ "author": "The rfblur project",
+ "license": "GPL-3.0-only",
+ "project": "https://github.com/counterbind/rfblur-plugins/tree/main/radio-aprs",
+ "about": "APRS through APRS-IS, or a KISS modem on the network such as Dire Wolf",
+ "icon": "📍",
+ "kind": [
+  "driver"
+ ],
+ "protocols": {
+  "aprs": {
+   "name": "APRS",
+   "prefix": "ap",
+   "module": "rfdrv_aprs.aprs_driver",
+   "class": "AprsDriver",
+   "settings": [
+    {
+     "key": "call_station",
+     "label": "Use the station's call sign",
+     "kind": "bool",
+     "identity": "amateur",
+     "hint": "Takes the amateur call sign from Settings, Operator identity. Off: the call sign typed below is used."
+    },
+    {
+     "key": "call",
+     "label": "Call sign",
+     "kind": "text",
+     "hint": "Your amateur call sign (W1AW or W1AW-7), or a GMRS call sign with a radio modem, when it is not the station's. Used with the switch Send through this radio."
+    },
+    {
+     "key": "call_suffix",
+     "label": "Suffix after the station's call sign",
+     "kind": "text",
+     "hint": "A dash and a number from 0 to 15, such as -7. Used only with the station's call sign; empty for none.",
+     "suffix": "ssid"
+    },
+    {
+     "key": "sending",
+     "label": "Send through this radio",
+     "kind": "bool",
+     "on_add": false,
+     "legacy_on_if_set": [
+      "call",
+      "gmrs.call"
+     ],
+     "hint": "Off: this radio only listens, whatever call sign is set. Turn it on to send messages (a call sign is needed)."
+    },
+    {
+     "key": "passcode",
+     "label": "APRS-IS passcode",
+     "kind": "secret",
+     "hint": "Worked out from the call sign when left empty."
+    },
+    {
+     "key": "filter",
+     "label": "Server filter",
+     "kind": "text",
+     "hint": "APRS-IS filter, for example r/44.2/-72.5/50 for 50 km around a point."
+    },
+    {
+     "key": "path",
+     "label": "Digipeater path",
+     "kind": "text",
+     "default": "WIDE1-1,WIDE2-1",
+     "hint": "Up to four hops, separated by commas."
+    }
+   ]
+  }
+ },
+ "streams": [
+  {
+   "kind": "aprs",
+   "form": "aprs:kiss:",
+   "feeds": "radio",
+   "sends": true
+  }
+ ],
+ "depends": [],
+ "requires": [],
+ "optional": [],
+ "on": false,
+ "lite": false
+}

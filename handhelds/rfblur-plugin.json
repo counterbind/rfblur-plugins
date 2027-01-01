@@ -1,0 +1,79 @@
+{
+  "manifest": 2,
+  "id": "handhelds",
+  "name": "Handheld radios",
+  "version": "1.0.5",
+  "api": 2,
+  "rfblur": ">=0.99",
+  "machine": "any",
+  "author": "The rfblur project",
+  "license": "GPL-3.0-only",
+  "project": "https://github.com/counterbind/rfblur-plugins/tree/main/handhelds",
+  "about": "Channel lists for analog handhelds, edited the way CHIRP edits them, and written into radios over their programming cable through CHIRP",
+  "icon": "📻",
+  "kind": [
+    "server",
+    "page"
+  ],
+  "routes": [
+    "/api/handhelds"
+  ],
+  "requires": [],
+  "optional": [
+    {
+      "scope": "devices:serial",
+      "why": "read and write radios over their programming cable"
+    },
+    {
+      "scope": "internet:fetch@github.com,objects.githubusercontent.com,release-assets.githubusercontent.com",
+      "why": "update CHIRP's radio drivers from the rfblur project's tested releases"
+    }
+  ],
+  "depends": [],
+  "adopts": [
+    "dir:handhelds"
+  ],
+  "on": false,
+  "lite": false,
+  "interface": 3,
+  "offers": [
+    {
+      "name": "lists",
+      "does": "Returns the saved lists of handheld radio channels, each with its id and name. The caller must itself hold contacts:read.",
+      "params": [],
+      "returns": "A list of objects with id and name.",
+      "effects": [],
+      "needs": [
+        "contacts:read"
+      ]
+    },
+    {
+      "name": "list",
+      "does": "Returns one saved list of handheld radio channels with its name, owner and every channel row, and refuses an id that is not a saved list. The caller must itself hold contacts:read.",
+      "params": [
+        {
+          "key": "list_id",
+          "label": "List id",
+          "kind": "text",
+          "required": true,
+          "does": "The id of the list, as listed by the lists service.",
+          "max": 60
+        }
+      ],
+      "returns": "The list with its rows.",
+      "effects": [],
+      "needs": [
+        "contacts:read"
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "name": "CHIRP",
+      "what": "The radio programming software and its drivers, used through its own program.",
+      "terms": "GPL-3.0",
+      "credit": "",
+      "home": "https://chirpmyradio.com/"
+    }
+  ]
+}

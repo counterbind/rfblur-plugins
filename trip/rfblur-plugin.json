@@ -1,0 +1,25 @@
+{
+  "manifest": 2,
+  "id": "trip",
+  "name": "Trip odometer",
+  "version": "1.0.0",
+  "api": 2,
+  "interface": 3,
+  "rfblur": ">=0.99",
+  "machine": "any",
+  "author": "The rfblur project",
+  "license": "GPL-3.0-only",
+  "project": "https://github.com/counterbind/rfblur-plugins/tree/main/trip",
+  "about": "Trip odometer for this server: distance, time and speed since you pressed Start",
+  "icon": "🛣️",
+  "kind": [
+    "frame"
+  ],
+  "requires": [
+    "location:read"
+  ],
+  "optional": [],
+  "on": true,
+  "lite": false,
+  "depends": []
+}

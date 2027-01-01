@@ -1,0 +1,85 @@
+{
+  "manifest": 2,
+  "id": "board",
+  "name": "Bulletin board",
+  "version": "1.0.4",
+  "api": 2,
+  "rfblur": ">=0.99",
+  "machine": "any",
+  "author": "The rfblur project",
+  "license": "GPL-3.0-only",
+  "project": "https://github.com/counterbind/rfblur-plugins/tree/main/board",
+  "about": "Notices that stay: named boards of short posts, read and written on the page, and by nodes on the mesh with direct messages (BB LIST, BB READ, BB POST) to a radio you opt in",
+  "icon": "📌",
+  "kind": [
+    "server",
+    "page"
+  ],
+  "routes": [
+    "/api/board"
+  ],
+  "requires": [
+    "radios:read"
+  ],
+  "optional": [
+    {
+      "scope": "messages:read",
+      "why": "hear BB commands sent to the radios you opt in"
+    },
+    {
+      "scope": "messages:send?rate=lora:6/h,hf:3/h,ip:60/h,other:10/h",
+      "why": "answer them (at most three messages for one command)"
+    }
+  ],
+  "adopts": [
+    "bulletins",
+    "pref:board"
+  ],
+  "depends": [],
+  "on": true,
+  "lite": false,
+  "instance": [
+    "kv"
+  ],
+  "interface": 3,
+  "offers": [
+    {
+      "name": "boards",
+      "does": "Returns the names of the boards, each with how many posts it holds and the time of its newest post. The caller must itself hold messages:read.",
+      "params": [],
+      "returns": "A list of boards.",
+      "effects": [],
+      "needs": [
+        "messages:read"
+      ]
+    },
+    {
+      "name": "posts",
+      "does": "Returns the newest posts on one board, newest first, each with its text, who posted it, how it arrived and when. The caller must itself hold messages:read.",
+      "params": [
+        {
+          "key": "board",
+          "label": "Board",
+          "kind": "text",
+          "required": true,
+          "does": "The name of the board.",
+          "max": 60
+        },
+        {
+          "key": "limit",
+          "label": "How many",
+          "kind": "number",
+          "required": false,
+          "does": "How many posts to return, from 1 to 500; 100 when left out.",
+          "min": 1,
+          "max": 500
+        }
+      ],
+      "returns": "A list of posts.",
+      "effects": [],
+      "needs": [
+        "messages:read"
+      ]
+    }
+  ]
+}

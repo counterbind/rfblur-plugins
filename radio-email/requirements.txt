@@ -1,0 +1,1 @@
+# no dependencies beyond rfblur (Python's own smtplib and imaplib)

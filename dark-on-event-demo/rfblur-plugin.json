@@ -1,0 +1,25 @@
+{
+  "manifest": 2,
+  "id": "dark-on-event-demo",
+  "name": "Dark on an event (demo)",
+  "version": "1.0.0",
+  "api": 2,
+  "interface": 3,
+  "rfblur": ">=0.99.3.5",
+  "machine": "any",
+  "author": "The rfblur project",
+  "license": "GPL-3.0-only",
+  "project": "https://github.com/counterbind/rfblur-plugins/tree/main/dark-on-event-demo",
+  "about": "Shows how a plugin goes dark and goes live in answer to an event: a named input (a route a test or another program can set) stands in for \"the generator is off\". For plugin authors to read and try",
+  "icon": "🌑",
+  "kind": ["server"],
+  "routes": ["/api/dark-on-event-demo"],
+  "requires": [],
+  "optional": [],
+  "dark_powers": {
+    "dark:start": "Goes dark when the input called generator is switched off.",
+    "dark:end": "Goes live again when the input called generator is switched back on."
+  },
+  "on": false,
+  "lite": false
+}

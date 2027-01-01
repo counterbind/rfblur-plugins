@@ -1,0 +1,59 @@
+{
+  "manifest": 2,
+  "id": "theme-ember",
+  "name": "Ember and Paper themes",
+  "version": "1.0.0",
+  "api": 2,
+  "interface": 3,
+  "rfblur": ">=0.99.3.5",
+  "machine": "any",
+  "author": "The rfblur project",
+  "license": "GPL-3.0-only",
+  "project": "https://github.com/counterbind/rfblur-plugins/tree/main/theme-ember",
+  "about": "Two extra themes for the theme list: Ember (dark, warm on near black) and Paper (light, soft and rounded). Only colours, corners and shadows; no code",
+  "icon": "🎨",
+  "kind": [],
+  "requires": [
+    "themes:provide"
+  ],
+  "themes": [
+    {
+      "id": "ember",
+      "name": "Ember",
+      "kind": "dark",
+      "tokens": {
+        "bg": "#17100c",
+        "panel": "#221711",
+        "ink": "#f4e7da",
+        "soft": "#b8a08c",
+        "line": "#3a2a1f",
+        "accent": "#ff8a3d",
+        "bad": "#ff6a5c",
+        "ok": "#7fcf7a",
+        "head": "#0f0a07",
+        "head-ink": "#f4e7da",
+        "on-accent": "#1a0f08",
+        "radius-control": "8px",
+        "radius-card": "12px"
+      }
+    },
+    {
+      "id": "paper",
+      "name": "Paper",
+      "kind": "light",
+      "tokens": {
+        "bg": "#faf6ef",
+        "panel": "#fffdf8",
+        "ink": "#2b2620",
+        "soft": "#6f655a",
+        "line": "#e2d9ca",
+        "accent": "#9a4f1c",
+        "head": "#3b3025",
+        "head-ink": "#faf6ef",
+        "radius-control": "10px",
+        "radius-card": "14px",
+        "shadow-float": "0 2px 10px rgba(60, 40, 20, 0.25)"
+      }
+    }
+  ]
+}

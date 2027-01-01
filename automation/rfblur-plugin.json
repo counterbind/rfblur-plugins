@@ -1,0 +1,359 @@
+{
+  "manifest": 2,
+  "id": "automation",
+  "name": "Automation",
+  "version": "1.5.3",
+  "api": 2,
+  "rfblur": ">=0.99",
+  "machine": "any",
+  "author": "The rfblur project",
+  "license": "GPL-3.0-only",
+  "project": "https://github.com/counterbind/rfblur-plugins/tree/main/automation",
+  "about": "Things rfblur does by itself: when a message arrives, a node is first heard, enters or leaves an area, runs low, or a reading such as a temperature goes past a value, answer, send, show an alert or notify you outside (e-mail, ntfy, Signal and more through Apprise). Also keeps variables and lists, and answers bot commands (!word) that you make",
+  "icon": "🤖",
+  "kind": [
+    "server",
+    "page"
+  ],
+  "routes": [
+    "/api/automation"
+  ],
+  "requires": [
+    "radios:read",
+    "messages:read",
+    "nodes:read"
+  ],
+  "optional": [
+    {
+      "scope": "positions:read@all?precision=exact",
+      "why": "notice nodes entering and leaving your areas"
+    },
+    {
+      "scope": "messages:send?rate=lora:6/h,hf:3/h,ip:60/h,other:10/h",
+      "why": "answer and send, as your rules say"
+    },
+    {
+      "scope": "alerts:raise",
+      "why": "show alerts on the page, as your rules say"
+    },
+    {
+      "scope": "alerts:read",
+      "why": "let a rule start from an alert that rfblur or another plugin raised"
+    },
+    {
+      "scope": "network:connect@any",
+      "why": "send notifications outside (e-mail, ntfy, Signal...)"
+    },
+    {
+      "scope": "location:read",
+      "why": "start a new area at this server's position"
+    },
+    {
+      "scope": "metrics:read",
+      "why": "notice readings (a temperature, a voltage) going past a value"
+    },
+    {
+      "scope": "actions:run",
+      "why": "run actions of other plugins that an administrator allowed it to run, as your rules say"
+    },
+    {
+      "scope": "radios:control",
+      "why": "run a radio's own actions (such as sending an advert) when a rule says so, on the radios an administrator ticked for Automation"
+    },
+    {
+      "scope": "extend:fill@core.command",
+      "why": "answer the bot commands you make (a message that starts with !, such as !tide)"
+    },
+    {
+      "scope": "extend:fill@core.variable",
+      "why": "let any text use the shared variables you keep, written {automation.name}"
+    }
+  ],
+  "adopts": [
+    "pref:automation"
+  ],
+  "depends": [],
+  "on": false,
+  "lite": false,
+  "instance": [
+    "kv"
+  ],
+  "interface": 3,
+  "offers": [
+    {
+      "name": "areas",
+      "does": "Returns the areas defined in Automation, each with its id, name, centre and radius in metres. The caller must itself hold positions:read, because areas are places.",
+      "params": [],
+      "returns": "A list of areas.",
+      "effects": [],
+      "needs": [
+        "positions:read"
+      ]
+    },
+    {
+      "name": "add_area",
+      "does": "Adds one circular area with the name, centre and radius given to Automation's areas, as long as the limit on areas is not reached, and returns the new area with its id. The caller must itself hold positions:read and alerts:raise, because an area makes rules fire on where nodes are.",
+      "params": [
+        {
+          "key": "name",
+          "label": "Name",
+          "kind": "text",
+          "required": true,
+          "does": "The name shown for the area.",
+          "max": 60
+        },
+        {
+          "key": "lat",
+          "label": "Latitude",
+          "kind": "number",
+          "required": true,
+          "does": "Latitude in degrees north, from -90 to 90.",
+          "min": -90,
+          "max": 90
+        },
+        {
+          "key": "lon",
+          "label": "Longitude",
+          "kind": "number",
+          "required": true,
+          "does": "Longitude in degrees east, from -180 to 180.",
+          "min": -180,
+          "max": 180
+        },
+        {
+          "key": "radius_m",
+          "label": "Radius",
+          "kind": "number",
+          "required": true,
+          "does": "The radius of the area in metres.",
+          "min": 1,
+          "max": 100000
+        }
+      ],
+      "returns": "The new area.",
+      "effects": [
+        "changes_data"
+      ],
+      "needs": [
+        "positions:read",
+        "alerts:raise"
+      ]
+    },
+    {
+      "name": "add_rules",
+      "does": "Adds up to ten rules that another plugin made ready to Automation's rules, each checked as if it was made on the page, and returns their ids; the rules then run on their own. It refuses every rule that runs an action, and the caller must itself hold messages:send, alerts:raise and network:connect, the permissions the rules it adds use on Automation's behalf.",
+      "params": [
+        {
+          "key": "rules",
+          "label": "Rules",
+          "kind": "data",
+          "required": true,
+          "does": "A list of rules in the form the Automation page saves, at most ten are taken."
+        },
+        {
+          "key": "by",
+          "label": "Added by",
+          "kind": "text",
+          "required": false,
+          "does": "The name of the person or plugin to write in the record as the one who added them.",
+          "max": 80
+        }
+      ],
+      "returns": "A list of the new rule ids.",
+      "effects": [
+        "changes_data"
+      ],
+      "needs": [
+        "messages:send",
+        "alerts:raise",
+        "network:connect@any"
+      ]
+    },
+    {
+      "name": "addresses",
+      "does": "Returns the names and ids of the notification addresses saved in Automation, without the addresses or keys themselves. The caller must itself hold contacts:read.",
+      "params": [],
+      "returns": "A list of objects with id and name.",
+      "effects": [],
+      "needs": [
+        "contacts:read"
+      ]
+    },
+    {
+      "name": "notify",
+      "does": "Sends one notification with the title and text given to a saved notification address, through the notification service outside this server such as e-mail, ntfy or Signal over the internet; it returns true when the service took it and false when the address is unknown or rfblur is dark. The caller must itself hold network:connect.",
+      "params": [
+        {
+          "key": "to",
+          "label": "Address id",
+          "kind": "text",
+          "required": true,
+          "does": "The id of a saved address, as listed by the addresses service.",
+          "max": 80
+        },
+        {
+          "key": "title",
+          "label": "Title",
+          "kind": "text",
+          "required": true,
+          "does": "The title of the notification, cut to 80 characters.",
+          "max": 200
+        },
+        {
+          "key": "text",
+          "label": "Text",
+          "kind": "text",
+          "required": true,
+          "does": "The words of the notification, cut to 500 characters.",
+          "max": 2000
+        }
+      ],
+      "returns": "True or false.",
+      "effects": [
+        "network"
+      ],
+      "needs": [
+        "network:connect@any"
+      ]
+    }
+  ],
+  "points": [
+    {
+      "id": "trigger",
+      "label": "Trigger",
+      "does": "A filler adds one kind of event that can set off a rule, and tells Automation each time the event happens, with a few words and values that the rule may put in its own text.",
+      "effects": [],
+      "entry": [
+        {
+          "key": "label",
+          "label": "Name",
+          "kind": "text",
+          "required": true,
+          "max": 60,
+          "does": "The name shown for it in the rule editor."
+        },
+        {
+          "key": "about",
+          "label": "What it is",
+          "kind": "text",
+          "max": 160,
+          "does": "One plain sentence saying when it happens."
+        }
+      ],
+      "signal": [
+        {
+          "key": "text",
+          "label": "Words",
+          "kind": "text",
+          "max": 200,
+          "does": "What happened, in a few words; written in a rule as {text}."
+        },
+        {
+          "key": "value",
+          "label": "Value",
+          "kind": "text",
+          "max": 40,
+          "does": "A reading or number that goes with it; written in a rule as {value}."
+        },
+        {
+          "key": "node",
+          "label": "Node",
+          "kind": "text",
+          "max": 80,
+          "does": "The name of the node it is about, when there is one; written in a rule as {node}."
+        },
+        {
+          "key": "area",
+          "label": "Area",
+          "kind": "text",
+          "max": 60,
+          "does": "The place it is about, when there is one; written in a rule as {area}."
+        }
+      ],
+      "timeout": 3,
+      "limit": 20
+    },
+    {
+      "id": "step",
+      "label": "Step",
+      "does": "A filler adds one kind of step that a rule can end with. Each time the rule fires Automation calls the filler with the rule's words and the choices made in its fields, and the filler may send something over the air, change data or use the network, as its own description says.",
+      "effects": [
+        "transmits",
+        "changes_data",
+        "network"
+      ],
+      "entry": [
+        {
+          "key": "label",
+          "label": "Name",
+          "kind": "text",
+          "required": true,
+          "max": 60,
+          "does": "The name shown for it in the rule editor."
+        },
+        {
+          "key": "about",
+          "label": "What it does",
+          "kind": "text",
+          "max": 160,
+          "does": "One plain sentence saying what the step does."
+        },
+        {
+          "key": "fields",
+          "label": "Fields",
+          "kind": "data",
+          "does": "Up to six fields the rule editor asks for, each with a key, a label and a kind of text, number, bool or choice."
+        }
+      ],
+      "call": [
+        {
+          "key": "text",
+          "label": "Words",
+          "kind": "text",
+          "max": 200,
+          "does": "The rule's text, with its variables filled in."
+        },
+        {
+          "key": "rule",
+          "label": "Rule",
+          "kind": "text",
+          "max": 60,
+          "does": "The name of the rule that fired."
+        },
+        {
+          "key": "fields",
+          "label": "Fields",
+          "kind": "data",
+          "does": "What was chosen in the step's fields, by key."
+        }
+      ],
+      "result": [
+        {
+          "key": "note",
+          "label": "Note",
+          "kind": "text",
+          "max": 160,
+          "does": "One short line for the rule's log saying what was done."
+        }
+      ],
+      "returns": "A short note for the log.",
+      "timeout": 8,
+      "limit": 20
+    }
+  ],
+  "fills": [
+    {
+      "plugin": "core",
+      "point": "command",
+      "why": "answers the commands you make in rules; each word is checked when you save the rule",
+      "claims": [],
+      "open": true
+    },
+    {
+      "plugin": "core",
+      "point": "variable",
+      "why": "adds the shared variables you keep as {automation.name}",
+      "claims": []
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+ "manifest": 2,
+ "id": "radio-sms",
+ "name": "SMS",
+ "version": "1.0.4",
+ "api": 2,
+ "interface": 3,
+ "rfblur": ">=0.99",
+ "machine": "any",
+ "author": "The rfblur project",
+ "license": "GPL-3.0-only",
+ "project": "https://github.com/counterbind/rfblur-plugins/tree/main/radio-sms",
+ "about": "Text messages through a cellular modem on this server. Carrier texting and data rates apply",
+ "icon": "💬",
+ "kind": [
+  "driver"
+ ],
+ "protocols": {
+  "sms": {
+   "name": "SMS (cellular modem)",
+   "prefix": "sm",
+   "module": "rfdrv_sms.sms_driver",
+   "class": "SmsDriver",
+   "settings": [
+    {
+     "key": "allow",
+     "label": "Phone numbers allowed",
+     "kind": "list",
+     "hint": "Only texts to and from these numbers are handled. Leave empty to accept texts from any number."
+    },
+    {
+     "key": "delete_read",
+     "label": "Delete messages from the modem once read",
+     "kind": "bool",
+     "default": false
+    },
+    {
+     "key": "group",
+     "label": "Treat the allowed numbers as one group",
+     "kind": "bool",
+     "default": false
+    }
+   ]
+  }
+ },
+ "streams": [
+  {
+   "kind": "sms",
+   "form": "sms:tcp:",
+   "feeds": "radio",
+   "sends": true
+  }
+ ],
+ "depends": [],
+ "requires": [],
+ "optional": [],
+ "on": false,
+ "lite": false
+}

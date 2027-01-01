@@ -1,0 +1,49 @@
+{
+ "manifest": 2,
+ "id": "sign-demo",
+ "name": "Signing demo",
+ "version": "0.2.0",
+ "api": 2,
+ "interface": 3,
+ "rfblur": ">=0.99.3.8",
+ "machine": "any",
+ "author": "The rfblur project",
+ "license": "GPL-3.0-only",
+ "project": "https://github.com/counterbind/rfblur-plugins/tree/main/sign-demo",
+ "about": "Signs a note as the person using it, with an Ed25519 key and a Nostr-style Schnorr key that rfblur keeps: the plugin never holds either private key. It shows that another person, a job that runs when nobody is there, and a click-less call from its own page are refused unless the person allowed it, and that a click on its page signs. For plugin authors to read and try",
+ "icon": "✍️",
+ "kind": [
+  "server",
+  "frame"
+ ],
+ "routes": [
+  "/api/sign-demo"
+ ],
+ "requires": [
+  "crypto:use@note",
+  "crypto:use@post"
+ ],
+ "optional": [],
+ "keys": [
+  {
+   "name": "note",
+   "alg": "ed25519",
+   "per": "person",
+   "use": "demo-notes",
+   "about": "Signs the text of a note you send to this demo, so anyone given your public key can tell the note is yours. The signature is shown on this page and kept nowhere.",
+   "exportable": false
+  },
+  {
+   "name": "post",
+   "alg": "secp256k1-schnorr",
+   "per": "person",
+   "use": "demo-nostr",
+   "person_may_export": true,
+   "about": "Signs the hash of a note you send to this demo, the way a Nostr event is signed. The signature is shown on this page and sent to no relay.",
+   "exportable": false
+  }
+ ],
+ "depends": [],
+ "on": false,
+ "lite": false
+}

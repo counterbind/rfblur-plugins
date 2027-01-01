@@ -1,0 +1,27 @@
+{
+  "manifest": 2,
+  "id": "language-de",
+  "name": "German (language pack)",
+  "version": "0.1.1",
+  "api": 2,
+  "interface": 3,
+  "rfblur": ">=0.99.3.5",
+  "machine": "any",
+  "author": "The rfblur project",
+  "license": "GPL-3.0-only",
+  "project": "https://github.com/counterbind/rfblur-plugins/tree/main/language-de",
+  "about": "A small German language pack, a proof of the language pack interface: it adds German to the language list with a handful of core sentences, the rest stays English. Text only; no code",
+  "icon": "🌐",
+  "kind": [],
+  "requires": [
+    "languages:provide"
+  ],
+  "packs": [
+    {
+      "for": "core",
+      "languages": [
+        "de"
+      ]
+    }
+  ]
+}

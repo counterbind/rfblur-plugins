@@ -1,0 +1,27 @@
+{
+ "manifest": 2,
+ "id": "alert-demo",
+ "name": "Alert demo",
+ "version": "0.1.1",
+ "api": 2,
+ "interface": 3,
+ "rfblur": ">=0.99.3.8",
+ "machine": "any",
+ "author": "The rfblur project",
+ "license": "GPL-3.0-only",
+ "project": "https://github.com/counterbind/rfblur-plugins/tree/main/alert-demo",
+ "about": "The smallest plugin that uses the one alert record: it raises, updates and cancels an alert of its own when an administrator asks, for everyone, a group or a person, and lists the alerts of this kind that it may read. It sends nothing outside this machine and puts nothing on a radio",
+ "icon": "🚨",
+ "kind": ["server"],
+ "requires": ["alerts:raise@demo", "alerts:read@alert-demo.demo", "notify:send@demo"],
+ "optional": [
+  {"scope": "groups:read", "why": "name the groups an alert can be for"}
+ ],
+ "notifications": [
+  {"kind": "demo", "label": "Demo alerts", "default": false, "max_level": "warning"}
+ ],
+ "routes": ["/api/p/alert-demo"],
+ "depends": [],
+ "on": false,
+ "lite": false
+}

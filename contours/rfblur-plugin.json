@@ -1,0 +1,108 @@
+{
+  "manifest": 2,
+  "id": "contours",
+  "name": "Contour lines",
+  "version": "1.2.3",
+  "api": 2,
+  "rfblur": ">=0.99",
+  "machine": "any",
+  "author": "The rfblur project",
+  "license": "GPL-3.0-only",
+  "project": "https://github.com/counterbind/rfblur-plugins/tree/main/contours",
+  "about": "Contour lines from Contournado, sharp at any zoom and laid over any base map, with heights on them in feet or meters. Fetch a dataset for each administrative division you need (a state, a province…); it works offline after that",
+  "icon": "⛰️",
+  "kind": [
+    "server",
+    "page"
+  ],
+  "routes": [
+    "/api/contours"
+  ],
+  "requires": [
+    "map:draw",
+    "internet:fetch@github.com,objects.githubusercontent.com,release-assets.githubusercontent.com"
+  ],
+  "optional": [],
+  "depends": [],
+  "on": false,
+  "lite": false,
+  "interface": 3,
+  "offers": [
+    {
+      "name": "lines",
+      "does": "Returns the contour lines inside a box of latitude and longitude from the contour tiles kept here, each with its height in feet and metres and its coordinates, together with the spacing found, whether a kept state covers the box, and the credit to show.",
+      "params": [
+        {
+          "key": "south",
+          "label": "South",
+          "kind": "number",
+          "required": true,
+          "does": "Latitude of the south edge of the box in degrees.",
+          "min": -85,
+          "max": 85
+        },
+        {
+          "key": "west",
+          "label": "West",
+          "kind": "number",
+          "required": true,
+          "does": "Longitude of the west edge of the box in degrees.",
+          "min": -180,
+          "max": 180
+        },
+        {
+          "key": "north",
+          "label": "North",
+          "kind": "number",
+          "required": true,
+          "does": "Latitude of the north edge of the box in degrees.",
+          "min": -85,
+          "max": 85
+        },
+        {
+          "key": "east",
+          "label": "East",
+          "kind": "number",
+          "required": true,
+          "does": "Longitude of the east edge of the box in degrees.",
+          "min": -180,
+          "max": 180
+        },
+        {
+          "key": "zoom",
+          "label": "Zoom",
+          "kind": "number",
+          "required": true,
+          "does": "The tile zoom to read, from 9 to 14; a value outside that is moved to the nearest.",
+          "min": 0,
+          "max": 30
+        }
+      ],
+      "returns": "An object with lines, zoom, interval_ft, covered, step and credit.",
+      "effects": []
+    },
+    {
+      "name": "about",
+      "does": "Returns the states whose contour tiles are kept here with their names and bounds, the height spacing chosen for the numbers on the lines, and the credit to show.",
+      "params": [],
+      "returns": "An object with states, step and credit.",
+      "effects": []
+    }
+  ],
+  "credits": [
+    {
+      "name": "Contournado",
+      "what": "The contour lines of the Contour lines plugin, fetched for each administrative district (province, state, etc.) you choose, and the elevation they were made from.",
+      "terms": "Contour lines: Creative Commons Attribution 4.0; the elevation keeps its sources' terms (Mapterhorn; in the United States, USGS 3DEP, public domain)",
+      "credit": "Contour lines: Contournado (contournado.com), CC BY 4.0, from Mapterhorn elevation data (USGS 3DEP)",
+      "home": "https://contournado.com/"
+    },
+    {
+      "name": "Noto Sans (map letters)",
+      "what": "The letters of the heights on contour lines: the Noto Sans Regular glyph file for map labels (characters 0-255, signed distance fields), as published in the Protomaps basemaps-assets repository.",
+      "terms": "SIL Open Font License 1.1 (text beside the file, in rfblur/static/glyphs)",
+      "credit": "Noto Sans, Copyright 2022 The Noto Project Authors",
+      "home": "https://github.com/protomaps/basemaps-assets"
+    }
+  ]
+}

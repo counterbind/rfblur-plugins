@@ -1,0 +1,22 @@
+{
+  "manifest": 2,
+  "id": "stress",
+  "name": "Network stress test",
+  "version": "1.0.1",
+  "api": 2,
+  "interface": 3,
+  "rfblur": ">=0.99",
+  "machine": "any",
+  "author": "The rfblur project",
+  "license": "GPL-3.0-only",
+  "project": "https://github.com/counterbind/rfblur-plugins/tree/main/stress",
+  "about": "How stable a private network is: route requests or test messages to chosen nodes, round after round, with how many answered and how fast",
+  "icon": "📈",
+  "kind": ["server", "page"],
+  "routes": ["/api/stress"],
+  "requires": ["radios:read", "radios:control", "nodes:read", "messages:read", "messages:send?rate=lora:240/h,ip:1200/h"],
+  "optional": [],
+  "depends": [],
+  "on": true,
+  "lite": false
+}

@@ -1,0 +1,27 @@
+<!-- name: Byte stream demo -->
+<!-- about: Shows what comes from one TCP server and sends it what you type -->
+<!-- icon: 🔌 -->
+<h2>Byte stream demo</h2>
+<p class="soft small">This page shows the bytes of one connection to the address an administrator gave this plugin, and sends it what you type. Nothing is stored.</p>
+<div class="row small"><button id="go" class="primary">Connect</button><button id="stop" disabled>Disconnect</button><span class="soft grow" id="state">Not connected.</span></div>
+<form id="form" class="row" style="margin:0.6em 0"><input id="line" class="grow" aria-label="Text to send" autocomplete="off"><button>Send</button></form>
+<pre id="out" class="card small" style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:24em;overflow:auto" aria-live="polite"></pre>
+<script>
+  const $ = (id) => document.getElementById(id)
+  let ws = null
+  const state = (t) => { $('state').textContent = t }
+  const show = (t) => { const o = $('out'); o.textContent = (o.textContent + t).slice(-20000); o.scrollTop = o.scrollHeight }
+  function ended() { ws = null; $('go').disabled = false; $('stop').disabled = true }
+  $('go').onclick = () => {
+    if (ws) return
+    $('out').textContent = ''
+    ws = rfblur.socket('stream')
+    ws.binaryType = 'arraybuffer'
+    $('go').disabled = true; $('stop').disabled = false; state('Connecting…')
+    ws.onopen = () => state('Connected.')
+    ws.onmessage = (e) => show(typeof e.data === 'string' ? e.data : new TextDecoder('utf-8', { fatal: false }).decode(e.data))
+    ws.onclose = (e) => { state(e.reason || 'Not connected.'); ended() }
+  }
+  $('stop').onclick = () => { if (ws) ws.close(1000, '') }
+  $('form').onsubmit = (e) => { e.preventDefault(); if (ws && ws.readyState === 1) { ws.send($('line').value + '\n'); $('line').value = '' } }
+</script>

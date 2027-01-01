@@ -1,0 +1,22 @@
+{
+ "manifest": 2,
+ "id": "bridge-demo",
+ "name": "Bridge demo network",
+ "version": "0.1.0",
+ "api": 2,
+ "interface": 3,
+ "rfblur": ">=0.99.3.8",
+ "machine": "any",
+ "author": "The rfblur project",
+ "license": "GPL-3.0-only",
+ "project": "https://github.com/counterbind/rfblur-plugins/tree/main/bridge-demo",
+ "about": "A stand-in chat network that takes part in rfblur's bridges like a radio does. It has one private room. What rfblur sends into it is kept (the last 100) and listed, and a line written on its page arrives as a message from a member. It never leaves this machine and puts nothing on a radio. An administrator adds it on the Radios page, then joins it to another network under Bridges, where the one set of rules applies: only private rooms, a mark that stops loops, a rate for each direction, what is forwarded, and dark",
+ "icon": "🔀",
+ "kind": ["server"],
+ "requires": ["links:provide"],
+ "optional": [],
+ "routes": ["/api/p/bridge-demo"],
+ "depends": [],
+ "on": false,
+ "lite": false
+}

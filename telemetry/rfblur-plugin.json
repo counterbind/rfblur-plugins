@@ -1,0 +1,36 @@
+{
+  "manifest": 2,
+  "id": "telemetry",
+  "name": "Telemetry",
+  "version": "1.1.4",
+  "api": 2,
+  "interface": 3,
+  "rfblur": ">=0.99",
+  "machine": "any",
+  "author": "The rfblur project",
+  "license": "GPL-3.0-only",
+  "project": "https://github.com/counterbind/rfblur-plugins/tree/main/telemetry",
+  "about": "What nodes report about themselves (battery, temperature and more), across the fleet and over time, and a forecast of solar nodes' batteries tonight",
+  "icon": "📈",
+  "kind": ["server", "page"],
+  "routes": ["/api/telemetry"],
+  "requires": ["radios:read", "nodes:read", "metrics:read"],
+  "optional": [
+    {"scope": "positions:read@all?precision=10km", "why": "the power forecast: rough node positions, for the times of sunrise and sunset there"},
+    {"scope": "location:read", "why": "the power forecast: the home base's position, for nodes with no position"},
+    {"scope": "internet:fetch@api.open-meteo.com", "why": "the power forecast: the sunshine forecast, which Weather fetches for Telemetry and gives out only to a plugin that may fetch it too"}
+  ],
+  "depends": [],
+  "on": true,
+  "lite": false,
+  "uses": ["weather"],
+  "credits": [
+    {
+      "name": "Open-Meteo",
+      "what": "Forecasts and the sunshine forecast used for solar battery predictions, fetched by the Weather and Telemetry plugins.",
+      "terms": "Creative Commons Attribution 4.0 for the data; the free service is for non-commercial use",
+      "credit": "Weather data by Open-Meteo.com",
+      "home": "https://open-meteo.com/en/licence"
+    }
+  ]
+}

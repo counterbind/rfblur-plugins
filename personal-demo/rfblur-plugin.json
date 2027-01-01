@@ -1,0 +1,26 @@
+{
+ "manifest": 2,
+ "id": "personal-demo",
+ "name": "Personal settings demo",
+ "version": "0.1.0",
+ "api": 2,
+ "interface": 3,
+ "rfblur": ">=0.99.3.8",
+ "machine": "any",
+ "author": "The rfblur project",
+ "license": "GPL-3.0-only",
+ "project": "https://github.com/counterbind/rfblur-plugins/tree/main/personal-demo",
+ "about": "Declares settings that each person fills in for themselves: a name to show, a choice, a switch, a number and a password. rfblur draws the form and keeps the values for each person; the plugin only reads them. For plugin authors to read and try",
+ "icon": "🧑",
+ "kind": ["server"],
+ "routes": ["/api/p/personal-demo"],
+ "requires": [],
+ "optional": [],
+ "personal": [
+  {"key": "nickname", "type": "text", "label": "Name to show"},
+  {"key": "units", "type": "select", "label": "Units", "choices": [["metric", "Metric"], ["imperial", "Imperial"]], "default": "metric"},
+  {"key": "digest", "type": "bool", "label": "Send me a daily summary"},
+  {"key": "limit", "type": "number", "label": "Most items to show", "default": 20},
+  {"key": "password", "type": "secret", "label": "Password for the service"}
+ ]
+}

@@ -1,0 +1,141 @@
+{
+ "manifest": 2,
+ "id": "forms-demo",
+ "name": "Forms demo",
+ "version": "0.1.0",
+ "api": 2,
+ "interface": 3,
+ "rfblur": ">=0.99.3.8",
+ "machine": "any",
+ "author": "The rfblur project",
+ "license": "GPL-3.0-only",
+ "project": "https://github.com/counterbind/rfblur-plugins/tree/main/forms-demo",
+ "about": "Shows two kinds of message a plugin can add to the chat: a check-in form and a poll with answer buttons. rfblur draws each from the message itself, so no code of this plugin runs on the page that shows it. For plugin authors to read and try",
+ "icon": "📋",
+ "kind": [
+  "server",
+  "frame"
+ ],
+ "routes": [],
+ "requires": [],
+ "optional": [],
+ "panes": [
+  {
+   "id": "checkin",
+   "title": "Check-in",
+   "icon": "📋"
+  },
+  {
+   "id": "poll",
+   "title": "Poll",
+   "icon": "🗳"
+  },
+  {
+   "id": "card",
+   "title": "Card",
+   "icon": "🪪"
+  }
+ ],
+ "actions": [
+  {
+   "id": "vote",
+   "label": "Vote on a poll",
+   "does": "Adds one vote to the poll message given and saves the count while rfblur runs; it sends nothing.",
+   "effects": [
+    "changes_data"
+   ],
+   "role": "operator",
+   "params": [
+    {
+     "key": "message",
+     "label": "Poll message",
+     "kind": "number",
+     "required": true,
+     "does": "The number of the poll message the vote is for."
+    },
+    {
+     "key": "choice",
+     "label": "Answer",
+     "kind": "text",
+     "max": 20,
+     "does": "The answer voted for, such as yes or no."
+    }
+   ]
+  }
+ ],
+ "places": [
+  {
+   "place": "chat",
+   "adds": [
+    "kinds"
+   ],
+   "kinds": [
+    {
+     "kind": "checkin",
+     "about": "A check-in: who is reporting, where they are and how they are.",
+     "render": "fields",
+     "compose": true,
+     "pane": "checkin",
+     "view": {
+      "title": "who",
+      "rows": [
+       {
+        "label": "Where",
+        "key": "where"
+       },
+       {
+        "label": "How",
+        "key": "how"
+       }
+      ]
+     }
+    },
+    {
+     "kind": "poll",
+     "about": "A question with two answers that people vote for with a button.",
+     "render": "fields",
+     "compose": true,
+     "pane": "poll",
+     "view": {
+      "title": "question",
+      "rows": [
+       {
+        "label": "Answers",
+        "key": "answers"
+       }
+      ],
+      "buttons": [
+       {
+        "label": "Vote yes",
+        "action": "vote",
+        "params": {
+         "choice": "yes"
+        }
+       },
+       {
+        "label": "Vote no",
+        "action": "vote",
+        "params": {
+         "choice": "no"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "kind": "card",
+     "about": "A small card the plugin draws itself in a locked frame, one for each message on the screen.",
+     "render": "frame",
+     "compose": false,
+     "frame": {
+      "pane": "card",
+      "height": 110
+     }
+    }
+   ]
+  }
+ ],
+ "depends": [],
+ "on": false,
+ "lite": false
+}

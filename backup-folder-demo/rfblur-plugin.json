@@ -1,0 +1,20 @@
+{
+ "manifest": 2,
+ "id": "backup-folder-demo",
+ "name": "Backup place demo",
+ "version": "0.1.0",
+ "api": 2,
+ "interface": 3,
+ "rfblur": ">=0.99.3.8",
+ "machine": "any",
+ "author": "The rfblur project",
+ "license": "GPL-3.0-only",
+ "project": "https://github.com/counterbind/rfblur-plugins/tree/main/backup-folder-demo",
+ "about": "Offers a second folder on this machine as a place for rfblur's scheduled backups. It only ever receives encrypted backups, keeps them in a folder of its own, lists them and gives them back. A working example of a backup place for plugin authors",
+ "icon": "🗄️",
+ "kind": ["server"],
+ "requires": ["extend:fill@core.backup_place"],
+ "optional": [],
+ "keeps": ["files"],
+ "fills": [{"plugin": "core", "point": "backup_place", "why": "keeps backups in a folder of its own", "claims": []}]
+}

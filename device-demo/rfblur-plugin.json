@@ -1,0 +1,76 @@
+{
+ "manifest": 2,
+ "id": "device-demo",
+ "name": "Given devices demo",
+ "version": "0.1.0",
+ "api": 2,
+ "interface": 3,
+ "rfblur": ">=0.99.3.8",
+ "machine": "any",
+ "author": "The rfblur project",
+ "license": "GPL-3.0-only",
+ "project": "https://github.com/counterbind/rfblur-plugins/tree/main/device-demo",
+ "about": "Reads lines from a sensor on a serial port and switches one relay, both devices an administrator gives this plugin by name. The plugin cannot open any other device, and rfblur puts the relay in its safe state and closes it while dark. It is a working example of given devices",
+ "icon": "🔧",
+ "kind": [
+  "server"
+ ],
+ "requires": [
+  "devices:given@sensor",
+  "devices:given@relay"
+ ],
+ "optional": [],
+ "devices": [
+  {
+   "name": "sensor",
+   "about": "A serial sensor that sends one line of text for each reading. The plugin only reads it.",
+   "kind": "serial"
+  },
+  {
+   "name": "relay",
+   "about": "One output line that switches a relay. The plugin sets it to on or off, and rfblur returns it to off when rfblur goes dark or the plugin stops.",
+   "kind": "gpio",
+   "direction": "out",
+   "safe": 0,
+   "sends": true
+  }
+ ],
+ "actions": [
+  {
+   "id": "relay_set",
+   "label": "Switch the relay",
+   "does": "Switches the relay given to this plugin on or off, which turns on or turns off whatever is wired to it. It does nothing while rfblur is dark.",
+   "params": [
+    {
+     "key": "on",
+     "label": "On",
+     "kind": "bool",
+     "required": true,
+     "does": "Whether the relay is switched on."
+    }
+   ],
+   "effects": [
+    "actuates"
+   ],
+   "confirm": "Switch the relay? Whatever is wired to it will turn on or off.",
+   "role": "operator"
+  }
+ ],
+ "depends": [],
+ "on": false,
+ "lite": false,
+ "sockets": [
+  {
+   "name": "live",
+   "about": "Carries this plugin's page the sensor's latest lines and the relay's state, and carries the page's request to switch the relay. Nothing is kept.",
+   "role": "operator",
+   "binary": false,
+   "dark": "keep",
+   "connections": 4,
+   "per_account": 2,
+   "max_message": 4096,
+   "rate": "16KB/s",
+   "msgs": 20
+  }
+ ]
+}

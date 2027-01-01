@@ -1,0 +1,48 @@
+<!-- name: Forms demo -->
+<!-- about: The window a check-in or a poll is written in, opened from the message box -->
+<!-- icon: 📋 -->
+<style>
+  body { font: inherit; margin: 0.6em; } label { display: flex; flex-direction: column; gap: 0.15em; margin-bottom: 0.5em; }
+  input { font: inherit; padding: 0.3em; } button { font: inherit; padding: 0.35em 0.9em; } .soft { opacity: 0.7; }
+</style>
+<div id="card" hidden></div>
+<form id="f"></form>
+<p class="soft" id="note"></p>
+<script>
+  // This page runs in a locked frame. It hands the finished message back to rfblur with the bridge call `compose`; rfblur sends it the usual way.
+  const pane = new URLSearchParams(location.search).get('pane') || 'checkin'
+  let seq = 0
+  const pending = {}
+  window.addEventListener('message', (e) => { const r = pending[e.data && e.data.re]; if (r) { delete pending[e.data.re]; e.data.ok ? r.ok(e.data.result) : r.no(new Error(e.data.error)) } })
+  const call = (name, ...args) => new Promise((ok, no) => { const id = ++seq; pending[id] = { ok, no }; parent.postMessage({ id, call: name, args }, '*') })
+  const FORMS = {
+    checkin: [['who', 'Who is reporting'], ['where', 'Where are you'], ['how', 'How are you']],
+    poll: [['question', 'Question'], ['a', 'First answer'], ['b', 'Second answer']],
+  }
+  if (pane === 'card') {                          // a message of the kind "card": rfblur hands the frame that one message (bridge call "message"), no right to read messages needed
+    document.getElementById('f').hidden = true
+    const c = document.getElementById('card')
+    c.hidden = false
+    call('message').then((m) => {
+      c.innerHTML = ''
+      const h = document.createElement('strong'); h.textContent = 'Drawn by the Forms demo plugin'
+      c.append(h, document.createElement('br'), document.createTextNode('This card is for message ' + (m ? m.id : '?') + ': ' + (m && m.payload && m.payload.title || '')))
+    }).catch(() => { c.textContent = 'No message.' })
+  }
+  const f = document.getElementById('f')
+  for (const [k, l] of pane === 'card' ? [] : FORMS[pane] || FORMS.checkin) f.insertAdjacentHTML('beforeend', '<label>' + l + '<input name="' + k + '" maxlength="80" autocomplete="off"></label>')
+  if (pane !== 'card') f.insertAdjacentHTML('beforeend', '<button class="primary">Write the message</button>')
+  f.onsubmit = async (e) => {
+    e.preventDefault()
+    const v = Object.fromEntries(new FormData(f))
+    let d
+    if (pane === 'poll') {
+      if (!v.question.trim()) return
+      d = { kind: 'forms-demo.poll', text: 'Poll: ' + v.question + ' (yes or no)', payload: { question: v.question, answers: (v.a || 'yes') + ' / ' + (v.b || 'no'), choices: ['yes', 'no'] } }
+    } else {
+      if (!v.who.trim()) return
+      d = { kind: 'forms-demo.checkin', text: 'Check-in: ' + v.who + ', ' + (v.where || 'place not given') + ', ' + (v.how || 'fine'), payload: { who: v.who, where: v.where || '', how: v.how || '' } }
+    }
+    try { await call('compose', d); document.getElementById('note').textContent = 'Sent.' } catch (err) { document.getElementById('note').textContent = String(err.message || err) }
+  }
+</script>

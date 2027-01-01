@@ -1,0 +1,37 @@
+{
+ "manifest": 2,
+ "id": "ddns-demo",
+ "name": "Dynamic DNS demo",
+ "version": "0.1.0",
+ "api": 2,
+ "interface": 3,
+ "rfblur": ">=0.99.3.8",
+ "machine": "any",
+ "author": "The rfblur project",
+ "license": "GPL-3.0-only",
+ "project": "https://github.com/counterbind/rfblur-plugins/tree/main/ddns-demo",
+ "about": "Tells a dynamic DNS provider this server's current address. It reads this machine's own addresses (network:read) and sends them, with an HTTP GET carrying the host name and the address, to the one provider address an administrator gives it (the update address, with an optional secret sent as a bearer token). It never chooses where to send and contacts nothing else. It sends when an address changes and about every ten minutes; it sends nothing while rfblur is dark and, after dark, once if the address changed. Without a chosen network it sends only public (global) addresses. With a chosen network it sends that network's global address; a private, shared (100.64.0.0/10) or unique-local address of it is sent only when the administrator also sets \"This name is for my own network\" (off by default), and a link-local address (fe80::/10, 169.254/16) is never sent. It shows the last update and its result in the plugin's health check",
+ "icon": "🌐",
+ "kind": ["server"],
+ "routes": ["/api/ddns-demo"],
+ "requires": ["network:read", "network:given@update"],
+ "optional": [],
+ "options": [
+  {"key": "hostname", "label": "Host name to keep up to date", "type": "text", "default": ""},
+  {"key": "path", "label": "Update path on the provider (starts with /)", "type": "text", "default": "/update"},
+  {"key": "interface", "label": "Network to take the address from (empty: the public addresses of any network)", "type": "text", "default": ""},
+  {"key": "own_network", "label": "This name is for my own network (send a private address of the chosen network)", "type": "bool", "default": false},
+  {"key": "minutes", "label": "Send again after this many minutes without a change", "type": "number", "default": 10}
+ ],
+ "endpoints": [
+  {
+   "name": "update",
+   "about": "The dynamic DNS provider's update address (host and port), and its secret if it asks for one",
+   "kind": "connect",
+   "secret": true
+  }
+ ],
+ "depends": [],
+ "on": false,
+ "lite": false
+}

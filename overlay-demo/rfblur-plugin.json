@@ -1,0 +1,32 @@
+{
+ "manifest": 2,
+ "id": "overlay-demo",
+ "name": "Overlay network demo",
+ "version": "0.1.0",
+ "api": 2,
+ "interface": 3,
+ "rfblur": ">=0.99.3.8",
+ "machine": "any",
+ "author": "The rfblur project",
+ "license": "GPL-3.0-only",
+ "project": "https://github.com/counterbind/rfblur-plugins/tree/main/overlay-demo",
+ "about": "Shows how a network companion works, with a stand-in program that creates no tunnel and contacts nothing. The stand-in (tools/stand_in.py) runs on this machine, reports one network under a made-up interface name, and can need a sign-in code. On Settings, Networks you can turn it on and off, see the code it asks for, and watch rfblur turn it off when it goes dark and on again after. A real network companion (a VPN or mesh VPN container) works the same way",
+ "icon": "🕸️",
+ "kind": ["server", "companion"],
+ "routes": ["/api/overlay-demo"],
+ "requires": ["network:read"],
+ "optional": [],
+ "depends": [],
+ "on": false,
+ "lite": false,
+ "companion": {
+  "name": "overlay-demo",
+  "kind": "network",
+  "image": "none: run tools/stand_in.py from this plugin's folder",
+  "url": "http://127.0.0.1:8793",
+  "health": "/api/health",
+  "token": true,
+  "about": "A stand-in for a network container. It makes no network interface, no tunnel and no connection to anything: it only answers rfblur's questions on this machine's loopback address, and reports a made-up interface name that an administrator maps by hand on Settings, Networks. It is told to turn its network off when rfblur goes dark, unless the network is marked Keep while dark.",
+  "compose": "# No container: run the stand-in on this machine,\n#   python3 tools/stand_in.py --port 8793 --interface demo0 --code DEMO-1234\n# A real network container (a VPN client) would be a service here, with cap_add: [NET_ADMIN],\n# devices: [/dev/net/tun] and the network shared with rfblur (see docs/COMPANIONS.md, Network companions)."
+ }
+}

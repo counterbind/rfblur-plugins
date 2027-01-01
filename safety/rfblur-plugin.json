@@ -1,0 +1,206 @@
+{
+  "manifest": 2,
+  "id": "safety",
+  "name": "Safety",
+  "version": "1.0.5",
+  "api": 2,
+  "rfblur": ">=0.99",
+  "machine": "any",
+  "author": "The rfblur project",
+  "license": "GPL-3.0-only",
+  "project": "https://github.com/counterbind/rfblur-plugins/tree/main/safety",
+  "about": "People looking after each other: I'm OK, need help or pick me up with one press, check-ins with a trip plan, an \"Are you OK?\" sweep, a duress code, net control, geofences, low battery warnings, monthly practice, and cabin and vehicle watch. Everything goes over the mesh to the people you choose",
+  "icon": "🛟",
+  "kind": [
+    "server",
+    "page"
+  ],
+  "routes": [
+    "/api/safety"
+  ],
+  "requires": [
+    "radios:read",
+    "nodes:read",
+    "messages:read",
+    "contacts:read"
+  ],
+  "optional": [
+    {
+      "scope": "messages:send?rate=lora:60/h,hf:6/h,ip:240/h,other:60/h",
+      "why": "tell the people you choose, ask \"Are you OK?\" and answer"
+    },
+    {
+      "scope": "positions:read@all?precision=exact",
+      "why": "say where someone was last heard, and notice geofences"
+    },
+    {
+      "scope": "alerts:raise",
+      "why": "Lets the rules Safety adds to Automation (a freezer warming, a door, someone new) raise alerts."
+    },
+    {
+      "scope": "network:connect@any",
+      "why": "Lets the rules Safety adds to Automation notify an address outside, such as a phone."
+    }
+  ],
+  "uses": [
+    "automation"
+  ],
+  "depends": [],
+  "on": false,
+  "lite": false,
+  "instance": [
+    "kv"
+  ],
+  "interface": 3,
+  "offers": [
+    {
+      "name": "status",
+      "does": "Records one check-in press for the named account (OK, need help or pick me up, with an optional note, place and duress code) and sends the members of its circle a message about it by radio, SMS or notification. It acts as the account named only if that account has allowed other plugins to act for it in Safety, and the caller must itself hold messages:send.",
+      "params": [
+        {
+          "key": "account",
+          "label": "Account",
+          "kind": "text",
+          "required": true,
+          "does": "The name of the rfblur account the answer is for.",
+          "max": 80
+        },
+        {
+          "key": "state",
+          "label": "State",
+          "kind": "choice",
+          "required": true,
+          "does": "What the account reports.",
+          "choices": [
+            [
+              "ok",
+              "OK"
+            ],
+            [
+              "help",
+              "Need help"
+            ],
+            [
+              "pickup",
+              "Pick me up"
+            ]
+          ]
+        },
+        {
+          "key": "circle",
+          "label": "Circle",
+          "kind": "text",
+          "required": false,
+          "does": "The id of the circle to tell; the account's own default circle when left out.",
+          "max": 80
+        },
+        {
+          "key": "lat",
+          "label": "Latitude",
+          "kind": "number",
+          "required": false,
+          "does": "Latitude of the account's position in degrees; its known position is used when left out.",
+          "min": -90,
+          "max": 90
+        },
+        {
+          "key": "lon",
+          "label": "Longitude",
+          "kind": "number",
+          "required": false,
+          "does": "Longitude of the account's position in degrees.",
+          "min": -180,
+          "max": 180
+        },
+        {
+          "key": "note",
+          "label": "Note",
+          "kind": "text",
+          "required": false,
+          "does": "A short note sent with the press, cut to 80 characters.",
+          "max": 200
+        },
+        {
+          "key": "code",
+          "label": "Duress code",
+          "kind": "text",
+          "required": false,
+          "does": "The account's duress code; when it matches, the circle is also told quietly that the account may be in danger.",
+          "max": 80
+        },
+        {
+          "key": "drill",
+          "label": "Drill",
+          "kind": "bool",
+          "required": false,
+          "does": "Whether the press is a practice, which the notices mark as a drill."
+        }
+      ],
+      "returns": "An object with ok and the name of the circle that was told.",
+      "effects": [
+        "transmits",
+        "changes_data"
+      ],
+      "needs": [
+        "messages:send"
+      ]
+    },
+    {
+      "name": "me",
+      "does": "Returns what the page shows in its strip for the named account: its urgent notices not yet seen, its open check-in, any open sweep that asks it, and its ask code. It answers only for an account that has allowed other plugins to act for it in Safety, and the caller must itself hold messages:read.",
+      "params": [
+        {
+          "key": "account",
+          "label": "Account",
+          "kind": "text",
+          "required": true,
+          "does": "The name of the rfblur account the answer is for.",
+          "max": 80
+        }
+      ],
+      "returns": "An object with notices, timer, asks and ask_code.",
+      "effects": [],
+      "needs": [
+        "messages:read"
+      ]
+    },
+    {
+      "name": "board",
+      "does": "Returns the safety board as the named account may see it: for each person and account in the circles it belongs to, the last state pressed, when, where from and whether it was a drill. It answers only for an account that has allowed other plugins to act for it in Safety, and the caller must itself hold positions:read, because the board shows where people are.",
+      "params": [
+        {
+          "key": "account",
+          "label": "Account",
+          "kind": "text",
+          "required": true,
+          "does": "The name of the rfblur account the answer is for.",
+          "max": 80
+        }
+      ],
+      "returns": "An object keyed by person or account with each last state.",
+      "effects": [],
+      "needs": [
+        "positions:read@all"
+      ]
+    },
+    {
+      "name": "circles",
+      "does": "Returns the circles that the named account's contact belongs to, each with its id, name, member contact numbers and the radio channel it uses, if any. It answers only for an account that has allowed other plugins to act for it in Safety, and the caller must itself hold messages:read.",
+      "params": [
+        {
+          "key": "account",
+          "label": "Account",
+          "kind": "text",
+          "required": true,
+          "does": "The name of the rfblur account the answer is for.",
+          "max": 80
+        }
+      ],
+      "returns": "A list of circles.",
+      "effects": [],
+      "needs": [
+        "messages:read"
+      ]
+    }
+  ]
+}

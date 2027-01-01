@@ -1,0 +1,28 @@
+<!-- name: Given sound devices demo -->
+<!-- about: Shows how loud the given sound card is and plays a test tone on another -->
+<!-- icon: 🎚 -->
+<h2>Given sound devices demo</h2>
+<p class="soft small">This page shows how loud the sound card given for listening is, and plays a short tone on the card given for playing. Both are sound devices an administrator gave this plugin under Plugins. Nothing is recorded.</p>
+<div class="card small"><b>Listening</b> <span class="soft" id="mn"></span>
+  <div style="background:var(--surface-2,#ddd);border-radius:4px;height:1.2em;margin:0.4em 0;overflow:hidden" role="meter" aria-label="Sound level" aria-valuemin="-60" aria-valuemax="0" id="meter"><div id="bar" style="height:100%;width:0;background:#2a7;transition:width 0.3s"></div></div>
+  <span id="db">–</span></div>
+<div class="card small row"><b>Playing</b> <span class="soft grow" id="sn"></span><button id="tone" class="primary">Play test tone</button></div>
+<script>
+  const $ = (id) => document.getElementById(id)
+  let ws = null
+  const show = (s) => {
+    $('mn').textContent = s.notes.mic
+    $('sn').textContent = s.notes.speaker
+    if (s.db === null) { $('bar').style.width = '0'; $('db').textContent = 'No level yet.'; return }
+    $('bar').style.width = Math.max(0, Math.min(100, (s.db + 60) / 60 * 100)) + '%'
+    $('meter').setAttribute('aria-valuenow', String(s.db))
+    $('db').textContent = s.db.toFixed(1) + ' dB (0 is the loudest)'
+  }
+  function connect() {
+    ws = rfblur.socket('live')
+    ws.onmessage = (e) => show(JSON.parse(e.data))
+    ws.onclose = () => { ws = null; setTimeout(connect, 3000) }
+  }
+  $('tone').onclick = () => { if (ws && ws.readyState === 1) ws.send(JSON.stringify({ tone: true })) }
+  connect()
+</script>

@@ -1,0 +1,54 @@
+{
+  "manifest": 2,
+  "id": "irc",
+  "name": "Chat apps (IRC)",
+  "version": "1.0.0",
+  "api": 2,
+  "interface": 3,
+  "needs": ["direct-connections"],
+  "rfblur": ">=0.99",
+  "machine": "any",
+  "author": "The rfblur project",
+  "license": "GPL-3.0-only",
+  "project": "https://github.com/counterbind/rfblur-plugins/tree/main/irc",
+  "about": "Use the mesh from Pidgin, HexChat or any chat app that speaks IRC: every channel is a room, nodes are nicknames, direct messages are private messages. People sign in with their rfblur name and password",
+  "icon": "💬",
+  "kind": [
+    "server",
+    "page"
+  ],
+  "routes": [
+    "/api/irc"
+  ],
+  "requires": [
+    "radios:read",
+    "messages:read",
+    "nodes:read",
+    "network:listen",
+    "signin:check"
+  ],
+  "optional": [
+    {
+      "scope": "messages:send?rate=lora:6/h,hf:3/h,ip:60/h,other:10/h&per=account",
+      "why": "let people send what they type (viewers never can)"
+    }
+  ],
+  "adopts": [
+    "pref:irc"
+  ],
+  "depends": [],
+  "on": false,
+  "lite": false,
+  "instance": [
+    "kv"
+  ],
+  "direct_connections": [
+    {
+      "file": "server/__init__.py",
+      "calls": 1,
+      "host": "clients of the IRC server",
+      "port": "the port rfblur opened for this plugin",
+      "purpose": "Serves IRC clients on the socket rfblur gave it; it makes no connection out."
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+ "manifest": 2,
+ "id": "peer-echo",
+ "name": "Server link echo",
+ "version": "0.1.0",
+ "api": 2,
+ "interface": 3,
+ "rfblur": ">=0.99.3.8",
+ "machine": "any",
+ "author": "The rfblur project",
+ "license": "GPL-3.0-only",
+ "project": "https://github.com/counterbind/rfblur-plugins/tree/main/peer-echo",
+ "about": "A working example of the link between rfblur servers: it sends short notes, and small files as streams, to the servers an administrator linked and keeps what arrives. It shares nothing else, puts nothing on a radio, and sends only where the administrator allowed it under Linked servers",
+ "icon": "🔗",
+ "kind": [
+  "server"
+ ],
+ "requires": [
+  "peers:link@note",
+  "peers:link@file"
+ ],
+ "optional": [],
+ "peer_channels": [
+  {
+   "name": "note",
+   "about": "Short text notes sent to linked servers and kept from them",
+   "role": "viewer",
+   "kind": "messages"
+  },
+  {
+   "name": "file",
+   "about": "A small text file sent as a stream and kept in memory",
+   "role": "viewer",
+   "kind": "stream"
+  }
+ ],
+ "routes": [
+  "/api/p/peer-echo"
+ ],
+ "depends": [],
+ "on": false,
+ "lite": false
+}

@@ -1,0 +1,1 @@
+{"manifest": 2, "id": "official-one", "name": "Official-One Plugin", "version": "1.0.0", "api": 2, "author": "Test", "license": "MIT", "kind": ["server"], "requires": ["messages:filter@all", "messages:read@all"], "powers": ["messages:change"]}

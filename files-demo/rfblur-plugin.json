@@ -1,0 +1,29 @@
+{
+ "manifest": 2,
+ "id": "files-demo",
+ "name": "Small files over radio (example)",
+ "version": "0.1.1",
+ "api": 2,
+ "interface": 3,
+ "rfblur": ">=0.99.3.8",
+ "needs": ["radio-data", "transmit-declared"],
+ "machine": "any",
+ "author": "The rfblur project",
+ "license": "GPL-3.0-only",
+ "project": "https://github.com/counterbind/rfblur-plugins/tree/main/files-demo",
+ "about": "A working example of data frames: it sends a small file over a radio in pieces and puts together the pieces it hears. It sends only on the app numbers it was granted, within the rate and quota it was given, never while rfblur is dark, and it stops and says why when it is held back. It is a small example, not the full transfer engine: one file at a time, no groups, no pictures",
+ "icon": "📦",
+ "kind": ["server"],
+ "routes": ["/api/p/files-demo"],
+ "requires": ["radios:read"],
+ "optional": [
+  {"scope": "radios:data@all?app=256,4660&rate=360/h", "why": "send and hear the pieces of a file (Meshtastic port 256, MeshCore data type 4660), at most 360 frames an hour"}
+ ],
+ "options": [
+  {"key": "max_file", "label": "Largest file to send or keep, in bytes", "type": "number", "default": 16384},
+  {"key": "chunk", "label": "Bytes in one piece", "type": "number", "default": 120}
+ ],
+ "depends": [],
+ "on": false,
+ "lite": false
+}

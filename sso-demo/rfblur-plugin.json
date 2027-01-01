@@ -1,0 +1,59 @@
+{
+ "manifest": 2,
+ "id": "sso-demo",
+ "name": "Single sign-on demo",
+ "version": "0.1.0",
+ "api": 2,
+ "interface": 3,
+ "rfblur": ">=0.99.3.8",
+ "machine": "any",
+ "author": "The rfblur project",
+ "license": "GPL-3.0-only",
+ "project": "https://github.com/counterbind/rfblur-plugins/tree/main/sso-demo",
+ "about": "Adds a way to sign in through an outside single-sign-on service, drawn on rfblur's own sign-in screen. A person links their outside identity to their account in Account, and can then sign in with one click. Shows what a sign-in provider plugin does and does not do. For plugin authors to read and try",
+ "icon": "🔑",
+ "kind": [
+  "server"
+ ],
+ "routes": [
+  "/api/sso-demo"
+ ],
+ "requires": [
+  "signin:provide"
+ ],
+ "optional": [],
+ "options": [
+  {
+   "key": "idp_name",
+   "label": "Name shown on the sign-in screen",
+   "type": "text",
+   "default": "Example single sign-on"
+  },
+  {
+   "key": "idp_url",
+   "label": "Address of the sign-in service (https://...)",
+   "type": "text",
+   "default": ""
+  },
+  {
+   "key": "return_url",
+   "label": "This server's return address, as registered with the sign-in service",
+   "type": "text",
+   "default": ""
+  },
+  {
+   "key": "idp_secret",
+   "label": "Secret shared with the sign-in service",
+   "type": "secret"
+  },
+  {
+   "key": "idp_local",
+   "label": "The sign-in service is on my own cabled network (offer it while dark)",
+   "type": "bool",
+   "default": false
+  }
+ ],
+ "depends": [],
+ "on": false,
+ "lite": false
+}

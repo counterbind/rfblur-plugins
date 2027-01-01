@@ -1,0 +1,27 @@
+<!-- name: Given devices demo -->
+<!-- about: Shows lines from a given sensor and switches a given relay -->
+<!-- icon: 🔧 -->
+<h2>Given devices demo</h2>
+<p class="soft small">This page shows what the sensor sends and switches the relay. Both are devices an administrator gave this plugin under Plugins. The relay is switched off and closed while rfblur is dark.</p>
+<div class="card small"><b>Sensor</b> <span class="soft" id="sn"></span><pre id="out" style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:12em;overflow:auto" aria-live="polite"></pre></div>
+<div class="card small row"><b>Relay</b> <span id="rv" class="grow">–</span><button id="on" class="primary">Switch on</button><button id="off">Switch off</button></div>
+<div class="soft small" id="rn"></div>
+<script>
+  const $ = (id) => document.getElementById(id)
+  let ws = null
+  const show = (s) => {
+    $('sn').textContent = s.notes.sensor
+    $('out').textContent = s.lines.map((l) => l.text).join('\n')
+    $('rv').textContent = s.relay === null ? 'Not open' : s.relay ? 'On' : 'Off'
+    $('rn').textContent = s.relay === null ? s.notes.relay : ''
+  }
+  function connect() {
+    ws = rfblur.socket('live')
+    ws.onmessage = (e) => show(JSON.parse(e.data))
+    ws.onclose = () => { ws = null; setTimeout(connect, 3000) }
+  }
+  const set = (on) => { if (ws && ws.readyState === 1) ws.send(JSON.stringify({ on })) }
+  $('on').onclick = () => set(true)
+  $('off').onclick = () => set(false)
+  connect()
+</script>

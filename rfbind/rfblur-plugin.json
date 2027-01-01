@@ -1,0 +1,47 @@
+{
+ "manifest": 2,
+ "id": "rfbind",
+ "name": "rfbind (externally managed radios)",
+ "version": "0.4.0",
+ "api": 2,
+ "interface": 3,
+ "rfblur": ">=0.99.3.4",
+ "machine": "any",
+ "author": "The rfblur project",
+ "license": "GPL-3.0-only",
+ "project": "https://github.com/counterbind/rfblur-plugins/tree/main/rfbind",
+ "about": "USB radios that need a program of their own, served by rfbind, a companion container beside rfblur: receivers (RTL-SDR), satellite modems (RockBLOCK), USB LoRa sticks such as the MeshStick as Meshtastic, MeshCore or Reticulum radios, and Meshtastic or MeshCore nodes over a USB serial cable or Bluetooth. Choose what each device is used as, turn it on and off, and add it to rfblur as a radio. The data of a device reaches rfblur over rfbind's own connection, with its token",
+ "icon": "📻",
+ "kind": [
+  "server",
+  "page",
+  "companion"
+ ],
+ "routes": [
+  "/api/rfbind"
+ ],
+ "requires": [
+  "radios:read",
+  "radios:configure",
+  "streams:feed@flipper.cli"
+ ],
+ "optional": [],
+ "depends": [],
+ "on": false,
+ "lite": false,
+ "companion": {
+  "name": "rfbind",
+  "image": "rfbind",
+  "url": "https://rfbind:8791",
+  "health": "/api/health",
+  "dark": "/api/dark",
+  "token": true,
+  "about": "rfbind runs the program each USB radio device needs (a receiver's decoder, a modem's serial port), bound to the device by its serial number, and offers each device's data to rfblur over its own connection. Transmitting is a separate switch for each device and is off until someone turns it on. It reaches USB devices and nothing else of the machine. It is told to stop every transmitter when rfblur goes dark. No image of it is published: rfbind's installer builds its three containers (rfbind, rfbind-netguard, rfbind-pkg). Nothing here has been tested against the real thing.",
+  "compose": "rfbind runs as three containers (rfbind, rfbind-netguard, rfbind-pkg), so it is set up with its own compose file, not added here.\nUse rfbind's installer, or put rfbind's profiles/rfblur/compose.yaml beside rfblur's:\n  docker compose -f compose.yaml -f <rfbind folder>/profiles/rfblur/compose.yaml up -d\nBefore the first start, put RFBIND_TOKEN in rfbind.env (the same value rfblur uses) and give the data folder ./rfbind to user 10791 (chown 10791:10791 rfbind).\nprofiles/rfblur/README.md has the steps.",
+  "token_env": "RFBIND_TOKEN",
+  "off_paths": [
+   "/api/devices/*",
+   "/api/devices/*/transmit"
+  ]
+ }
+}

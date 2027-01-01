@@ -1,0 +1,42 @@
+{
+ "manifest": 2,
+ "id": "socket-demo",
+ "name": "Byte stream demo",
+ "version": "0.2.0",
+ "api": 2,
+ "interface": 3,
+ "rfblur": ">=0.99.3.8",
+ "machine": "any",
+ "author": "The rfblur project",
+ "license": "GPL-3.0-only",
+ "project": "https://github.com/counterbind/rfblur-plugins/tree/main/socket-demo",
+ "about": "Shows what comes from one TCP server and sends it what you type. The server is an address an administrator gives this plugin by name; the plugin cannot connect anywhere else. When the administrator gives a certificate fingerprint it speaks TLS itself over the relayed connection and checks the certificate's name and fingerprint. Nothing is decoded, stored or sent on. It is a working example of a socket with a given address",
+ "icon": "🔌",
+ "kind": ["server", "frame"],
+ "requires": ["network:given@target"],
+ "optional": [],
+ "sockets": [
+  {
+   "name": "stream",
+   "about": "Carries the bytes of one connection to the given address target to this plugin's page, and what the page sends back. Nothing is kept.",
+   "role": "operator",
+   "binary": true,
+   "dark": "keep",
+   "connections": 2,
+   "per_account": 1,
+   "max_message": 65536,
+   "rate": "256KB/s",
+   "msgs": 100
+  }
+ ],
+ "endpoints": [
+  {
+   "name": "target",
+   "about": "The TCP server whose bytes are shown on this plugin's page, and that receives what is typed there",
+   "secret": false
+  }
+ ],
+ "depends": [],
+ "on": false,
+ "lite": false
+}

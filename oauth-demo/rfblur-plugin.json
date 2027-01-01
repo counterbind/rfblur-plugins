@@ -1,0 +1,53 @@
+{
+ "manifest": 2,
+ "id": "oauth-demo",
+ "name": "Outside service demo (OAuth)",
+ "version": "0.1.1",
+ "api": 2,
+ "interface": 3,
+ "rfblur": ">=0.99.3.8",
+ "machine": "any",
+ "author": "The rfblur project",
+ "license": "GPL-3.0-only",
+ "project": "https://github.com/counterbind/rfblur-plugins/tree/main/oauth-demo",
+ "about": "Shows how a plugin calls an outside service (webmail, a calendar) for a person without ever holding their token: the person connects it in Account, and rfblur keeps, renews and attaches the token. For plugin authors to read and try",
+ "icon": "🔗",
+ "kind": [
+  "server"
+ ],
+ "routes": [
+  "/api/oauth-demo"
+ ],
+ "requires": [
+  "oauth:use"
+ ],
+ "optional": [],
+ "options": [
+  {
+   "key": "client_id",
+   "label": "Client id the service gave this server",
+   "type": "text",
+   "default": ""
+  },
+  {
+   "key": "client_secret",
+   "label": "Client secret the service gave this server (if it has one)",
+   "type": "secret"
+  }
+ ],
+ "depends": [],
+ "on": false,
+ "lite": false,
+ "oauth": [
+  {
+   "id": "mail",
+   "label": "Example mail service",
+   "authorize_url": "https://auth.mail.example.test/authorize",
+   "token_url": "https://auth.mail.example.test/token",
+   "hosts": [
+    "api.mail.example.test"
+   ],
+   "scope": "mail.read"
+  }
+ ]
+}

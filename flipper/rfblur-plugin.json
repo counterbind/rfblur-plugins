@@ -1,0 +1,39 @@
+{
+ "manifest": 2,
+ "id": "flipper",
+ "name": "Flipper Zero",
+ "version": "0.1.2",
+ "api": 2,
+ "interface": 3,
+ "rfblur": ">=0.99.3.8",
+ "machine": "any",
+ "author": "The rfblur project",
+ "license": "GPL-3.0-only",
+ "project": "https://github.com/counterbind/rfblur-plugins/tree/main/flipper",
+ "about": "A Flipper Zero plugged into a box that runs rfbind: its command line in a page of rfblur, with buttons for the common jobs (what it is, its files, sub-GHz receive and send of a saved file, infrared, 125 kHz cards). The Flipper is a device of rfbind (role \"Command line\"); hand it to this plugin from Radios, rfbind. A small program of this plugin's own passes the text both ways; it has no network and cannot write files. The Flipper can transmit: rfbind keeps its transmit switch, and every command sent is written to the record.",
+ "icon": "🐬",
+ "kind": [
+  "server",
+  "page"
+ ],
+ "requires": [
+  "streams:read@flipper.cli",
+  "streams:send@flipper.cli"
+ ],
+ "optional": [],
+ "streams": [
+  {
+   "kind": "cli",
+   "feeds": "worker",
+   "worker": "workers.cli:run",
+   "sends": true,
+   "messages": {
+    "size": 4096,
+    "rate": 20
+   }
+  }
+ ],
+ "depends": [],
+ "on": false,
+ "lite": false
+}

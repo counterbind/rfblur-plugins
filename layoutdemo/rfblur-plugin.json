@@ -1,0 +1,34 @@
+{
+  "manifest": 2,
+  "id": "layoutdemo",
+  "name": "Layout demo",
+  "version": "1.0.0",
+  "api": 2,
+  "interface": 3,
+  "rfblur": ">=0.99.3.5",
+  "machine": "any",
+  "author": "The rfblur project",
+  "license": "GPL-3.0-only",
+  "project": "https://github.com/counterbind/rfblur-plugins/tree/main/layoutdemo",
+  "about": "Shows what a plugin can do with the page layout: a piece in the top bar and a card on the map, a second pane, window calls and a layout to apply. For plugin authors to read and try",
+  "icon": "🧭",
+  "kind": ["server", "page"],
+  "routes": [],
+  "requires": ["layout:offer"],
+  "optional": [{"scope": "layout:place", "why": "ask to show its pane beside another pane"}, {"scope": "layout:popout", "why": "open its pane in a window of its own"}, {"scope": "layout:fullscreen", "why": "show its pane alone in the page"}],
+  "panes": [{"id": "notes", "title": "Demo notes", "icon": "📝", "many": true, "min": {"w": 240, "h": 160}}],
+  "places": [
+    {"place": "topbar", "adds": ["pieces"], "pieces": [
+      {"id": "count", "slot": "topbar", "title": "Demo counter", "icon": "🧭", "text": "demo", "source": "/api/p/layoutdemo/count", "opens": "pane"}]},
+    {"place": "map", "adds": ["pieces"], "pieces": [
+      {"id": "card", "slot": "card", "title": "Demo card", "icon": "🧭", "text": "A card in the side area of the map.", "source": "/api/p/layoutdemo/card", "opens": "pane.notes"}]}
+  ],
+  "layouts": [
+    {"id": "mapinbox", "name": "Map and inbox side by side",
+     "wide": {"v": 1, "root": {"type": "split", "dir": "row", "sizes": [0.62, 0.38], "children": [
+       {"type": "stack", "tabs": ["map"], "active": "map"}, {"type": "stack", "tabs": ["inbox", "plugin:layoutdemo"], "active": "inbox"}]}},
+     "phone": {"v": 1, "root": {"type": "stack", "tabs": ["inbox", "map"], "active": "inbox"}}}
+  ],
+  "on": false,
+  "lite": false
+}

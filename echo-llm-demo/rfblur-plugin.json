@@ -1,0 +1,37 @@
+{
+  "manifest": 2,
+  "id": "echo-llm-demo",
+  "name": "Text service demo (echo)",
+  "version": "0.1.0",
+  "api": 2,
+  "interface": 3,
+  "rfblur": ">=0.99.3.8",
+  "machine": "any",
+  "author": "The rfblur project",
+  "license": "GPL-3.0-only",
+  "project": "https://github.com/counterbind/rfblur-plugins/tree/main/echo-llm-demo",
+  "about": "Gives rfblur's ask and summarise text services with a stand-in that echoes the words back one at a time. No language model runs here and nothing leaves this machine. It shows plugin authors how a provider answers, and how an answer is streamed",
+  "icon": "💬",
+  "kind": [
+    "server"
+  ],
+  "requires": [
+    "extend:fill@core.svc_text_ask",
+    "extend:fill@core.svc_text_summarise"
+  ],
+  "optional": [],
+  "fills": [
+    {
+      "plugin": "core",
+      "point": "svc_text_ask",
+      "why": "answers a question with an echo",
+      "claims": []
+    },
+    {
+      "plugin": "core",
+      "point": "svc_text_summarise",
+      "why": "shortens a text to its first words",
+      "claims": []
+    }
+  ]
+}

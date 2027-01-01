@@ -1,0 +1,40 @@
+{
+ "manifest": 2,
+ "id": "gps-feed",
+ "name": "GPS receiver feed",
+ "version": "0.1.2",
+ "api": 2,
+ "interface": 3,
+ "rfblur": ">=0.99.3.8",
+ "machine": "any",
+ "author": "The rfblur project",
+ "license": "GPL-3.0-only",
+ "project": "https://github.com/counterbind/rfblur-plugins/tree/main/gps-feed",
+ "about": "Takes the text a GPS receiver sends (NMEA sentences) from a device of a companion and offers the fixes in it as this server's position. A small program of its own reads the sentences; it has no network, cannot write files and tells only this plugin. The receiver is only listened to: nothing is sent to it, and it keeps working while rfblur is dark",
+ "icon": "🛰",
+ "kind": ["server", "companion"],
+ "requires": ["location:provide", "streams:read@gps-feed.nmea", "streams:feed@gps-feed.nmea"],
+ "optional": [],
+ "streams": [
+  {
+   "kind": "nmea",
+   "feeds": "worker",
+   "worker": "workers.nmea:run",
+   "sends": false,
+   "keep_in_dark": true,
+   "messages": {"size": 1024, "rate": 10}
+  }
+ ],
+ "companion": {
+  "name": "rfbind",
+  "image": "rfbind",
+  "url": "https://rfbind:8791",
+  "health": "/api/health",
+  "token": true,
+  "off_paths": ["/api/devices/*/transmit"],
+  "compose": ""
+ },
+ "depends": [],
+ "on": false,
+ "lite": false
+}

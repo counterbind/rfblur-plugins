@@ -1,0 +1,34 @@
+{
+  "manifest": 2,
+  "id": "radio-meshcore",
+  "name": "MeshCore radios",
+  "version": "1.0.15",
+  "api": 2,
+  "interface": 3,
+  "rfblur": ">=0.99",
+  "machine": "any",
+  "author": "The rfblur project",
+  "license": "GPL-3.0-only",
+  "project": "https://github.com/counterbind/rfblur-plugins/tree/main/radio-meshcore",
+  "about": "MeshCore companion radios over USB, the network or Bluetooth",
+  "icon": "🛰️",
+  "kind": [
+    "driver"
+  ],
+  "protocols": {
+    "meshcore": {
+      "name": "MeshCore",
+      "prefix": "mc",
+      "module": "rfdrv_meshcore.meshcore_driver",
+      "class": "MeshCoreDriver"
+    }
+  },
+  "streams": [
+    { "kind": "meshcore", "form": "meshcore:stream:", "feeds": "radio", "sends": true, "realtime": true }
+  ],
+  "depends": [],
+  "requires": [],
+  "optional": [],
+  "on": false,
+  "lite": true
+}

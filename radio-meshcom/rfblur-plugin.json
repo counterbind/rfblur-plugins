@@ -1,0 +1,79 @@
+{
+ "manifest": 2,
+ "id": "radio-meshcom",
+ "name": "MeshCom",
+ "version": "1.1.2",
+ "api": 2,
+ "interface": 3,
+ "rfblur": ">=0.99.3.8",
+ "machine": "any",
+ "author": "The rfblur project",
+ "license": "GPL-3.0-only",
+ "project": "https://github.com/counterbind/rfblur-plugins/tree/main/radio-meshcom",
+ "about": "MeshCom nodes (receive and send through their UDP interface)",
+ "icon": "📶",
+ "kind": [
+  "driver"
+ ],
+ "protocols": {
+  "meshcom": {
+   "name": "MeshCom",
+   "prefix": "mx",
+   "module": "rfdrv_meshcom.meshcom_driver",
+   "class": "MeshComDriver",
+   "settings": [
+    {
+     "key": "call_station",
+     "label": "Use the station's call sign",
+     "kind": "bool",
+     "identity": "amateur",
+     "hint": "Takes the call sign from Settings, Operator identity. Off: the call sign typed below is used."
+    },
+    {
+     "key": "call",
+     "label": "Call sign",
+     "kind": "text",
+     "hint": "Your amateur call sign, when it is not the station's. Used with the switch Send through this radio."
+    },
+    {
+     "key": "call_suffix",
+     "label": "Suffix after the station's call sign",
+     "kind": "text",
+     "hint": "A dash and a number from 0 to 15, such as -7. Used only with the station's call sign; empty for none.",
+     "suffix": "ssid"
+    },
+    {
+     "key": "sending",
+     "label": "Send through this radio",
+     "kind": "bool",
+     "on_add": false,
+     "legacy_on_if_set": [
+      "call"
+     ],
+     "hint": "Off: this radio only listens, whatever call sign is set. Turn it on to send texts through the MeshCom node set below (an amateur call sign is needed)."
+    },
+    {
+     "key": "node",
+     "label": "Node to send through",
+     "kind": "text",
+     "hint": "Address of the MeshCom node that sends for rfblur. Needed to send."
+    },
+    {
+     "key": "node_port",
+     "label": "Node's port",
+     "kind": "number",
+     "min": 1,
+     "max": 65535,
+     "default": 1799
+    }
+   ]
+  }
+ },
+ "depends": [
+  "radio-aprs"
+ ],
+ "requires": [],
+ "optional": [],
+ "on": false,
+ "lite": false
+}
